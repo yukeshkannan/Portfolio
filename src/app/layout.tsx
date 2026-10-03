@@ -28,14 +28,52 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: PORTFOLIO_CONFIG.metadata.title,
+  metadataBase: new URL(PORTFOLIO_CONFIG.metadata.url),
+  title: {
+    default: PORTFOLIO_CONFIG.metadata.title,
+    template: `%s | ${PORTFOLIO_CONFIG.name}`,
+  },
   description: PORTFOLIO_CONFIG.metadata.description,
+  keywords: [
+    "Yukesh",
+    "MERN Stack Developer",
+    "Cloud Architect",
+    "System Design",
+    "Full Stack Engineer",
+    "Next.js Developer",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Software Portfolio"
+  ],
+  authors: [{ name: PORTFOLIO_CONFIG.fullName, url: PORTFOLIO_CONFIG.metadata.url }],
+  creator: PORTFOLIO_CONFIG.fullName,
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title: PORTFOLIO_CONFIG.metadata.title,
     description: PORTFOLIO_CONFIG.metadata.description,
     type: "website",
     url: PORTFOLIO_CONFIG.metadata.url,
     siteName: PORTFOLIO_CONFIG.metadata.siteName,
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${PORTFOLIO_CONFIG.fullName} - ${PORTFOLIO_CONFIG.role}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PORTFOLIO_CONFIG.metadata.title,
+    description: PORTFOLIO_CONFIG.metadata.description,
+    images: ["/og-image.png"],
+    creator: "@yukesh",
   },
 };
 

@@ -4,13 +4,14 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-export default function Scene3D() {
+export default function Scene3D({ isMobile = false }: { isMobile?: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   
   // Refs for individual shape floating oscillation and parallax offsets
-  const cube1Ref = useRef<THREE.Mesh>(null);
-  const cube2Ref = useRef<THREE.Mesh>(null);
-  const cube3Ref = useRef<THREE.Mesh>(null);
+  const cube1Ref = useRef<THREE.Group>(null);
+  const cube2Ref = useRef<THREE.Group>(null);
+  const cube3Ref = useRef<THREE.Group>(null);
+  const gemRef = useRef<THREE.Group>(null);
 
   const sphere1Ref = useRef<THREE.Mesh>(null);
   const sphere2Ref = useRef<THREE.Mesh>(null);
@@ -18,9 +19,44 @@ export default function Scene3D() {
   const sphere4Ref = useRef<THREE.Mesh>(null);
 
   // Refs for pulsing/breathing ambient & point light sources
-  const amberLight1Ref = useRef<THREE.PointLight>(null);
-  const amberLight2Ref = useRef<THREE.PointLight>(null);
-  const floorLightRef = useRef<THREE.PointLight>(null);
+  const violetLightRef = useRef<THREE.PointLight>(null);
+  const cyanLightRef = useRef<THREE.PointLight>(null);
+  const amberLightRef = useRef<THREE.PointLight>(null);
+
+  // Precomputed Geometries & Edges to avoid recreating during render
+  const {
+    boxGeom1,
+    boxEdges1,
+    boxGeom2,
+    boxEdges2,
+    boxGeom3,
+    boxEdges3,
+    gemGeom,
+    gemEdges,
+  } = useMemo(() => {
+    const b1 = new THREE.BoxGeometry(1.6, 1.6, 1.6);
+    const e1 = new THREE.EdgesGeometry(b1);
+
+    const b2 = new THREE.BoxGeometry(2.1, 2.1, 2.1);
+    const e2 = new THREE.EdgesGeometry(b2);
+
+    const b3 = new THREE.BoxGeometry(1.3, 1.3, 1.3);
+    const e3 = new THREE.EdgesGeometry(b3);
+
+    const g = new THREE.OctahedronGeometry(1.1, 0);
+    const eg = new THREE.EdgesGeometry(g);
+
+    return {
+      boxGeom1: b1,
+      boxEdges1: e1,
+      boxGeom2: b2,
+      boxEdges2: e2,
+      boxGeom3: b3,
+      boxEdges3: e3,
+      gemGeom: g,
+      gemEdges: eg,
+    };
+  }, []);
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
@@ -29,8 +65,8 @@ export default function Scene3D() {
     
     // 1. Slow, subtle group parallax rotation
     if (groupRef.current) {
-      const targetX = mouseX * 0.15;
-      const targetY = mouseY * 0.15;
+      const targetX = mouseX * 0.18;
+      const targetY = mouseY * 0.18;
       
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
@@ -45,261 +81,305 @@ export default function Scene3D() {
     }
 
     // 2. Light Breathing (Slow organic intensity oscillation)
-    const breath = 1.0 + Math.sin(time * 0.6) * 0.18; // fluctuates intensity by ~18%
-    if (amberLight1Ref.current) {
-      amberLight1Ref.current.intensity = 45 * breath;
+    const breath = 1.0 + Math.sin(time * 0.7) * 0.22;
+    if (violetLightRef.current) {
+      violetLightRef.current.intensity = 65 * breath;
     }
-    if (amberLight2Ref.current) {
-      amberLight2Ref.current.intensity = 90 * breath;
+    if (cyanLightRef.current) {
+      cyanLightRef.current.intensity = 80 * breath;
     }
-    if (floorLightRef.current) {
-      floorLightRef.current.intensity = 18 * breath;
+    if (amberLightRef.current) {
+      amberLightRef.current.intensity = 45 * breath;
     }
 
     // 3. Differential 3D Parallax + floating oscillation for each shape
     
-    // Cube 1: Top-Left (Medium depth: moves moderately under mouse)
+    // Cube 1: Top-Left (Violet Neon Rim)
     if (cube1Ref.current) {
-      cube1Ref.current.position.y = 1.8 + Math.sin(time * 0.95) * 0.15 + mouseY * 0.15;
-      cube1Ref.current.position.x = -1.8 + Math.cos(time * 0.6) * 0.08 + mouseX * 0.15;
-      cube1Ref.current.rotation.x += 0.0035;
-      cube1Ref.current.rotation.y += 0.0045;
+      cube1Ref.current.position.y = 1.9 + Math.sin(time * 0.95) * 0.16 + mouseY * 0.25;
+      cube1Ref.current.position.x = -3.2 + Math.cos(time * 0.6) * 0.1 + mouseX * 0.25;
+      cube1Ref.current.rotation.x += 0.004;
+      cube1Ref.current.rotation.y += 0.005;
     }
     
-    // Cube 2: Center (Foreground: moves significantly under mouse for strong depth effect)
+    // Cube 2: Center-Right (Teal/Cyan Neon Rim)
     if (cube2Ref.current) {
-      cube2Ref.current.position.y = -0.2 + Math.sin(time * 0.8 + 1.5) * 0.12 + mouseY * 0.45;
-      cube2Ref.current.position.x = 0.2 + Math.sin(time * 0.5) * 0.06 + mouseX * 0.45;
-      cube2Ref.current.rotation.x -= 0.0025;
-      cube2Ref.current.rotation.z += 0.0035;
+      cube2Ref.current.position.y = -0.5 + Math.sin(time * 0.8 + 1.5) * 0.14 + mouseY * 0.45;
+      cube2Ref.current.position.x = 3.1 + Math.sin(time * 0.5) * 0.08 + mouseX * 0.45;
+      cube2Ref.current.rotation.x -= 0.003;
+      cube2Ref.current.rotation.z += 0.004;
     }
 
-    // Cube 3: Bottom-Right (Background/Far depth: moves barely under mouse)
+    // Cube 3: Top-Right (Electric Blue Rim)
     if (cube3Ref.current) {
-      cube3Ref.current.position.y = -1.8 + Math.sin(time * 1.1 + 3.0) * 0.1 + mouseY * 0.08;
-      cube3Ref.current.position.x = 1.2 + Math.cos(time * 0.8 + 1.0) * 0.05 + mouseX * 0.08;
-      cube3Ref.current.rotation.y += 0.004;
-      cube3Ref.current.rotation.z -= 0.0025;
+      cube3Ref.current.position.y = 2.2 + Math.sin(time * 1.1 + 3.0) * 0.12 + mouseY * 0.15;
+      cube3Ref.current.position.x = 2.7 + Math.cos(time * 0.8 + 1.0) * 0.08 + mouseX * 0.15;
+      cube3Ref.current.rotation.y += 0.0045;
+      cube3Ref.current.rotation.z -= 0.003;
     }
 
-    // Sphere 1: Mid-Left (Foreground: moves significantly under mouse)
+    // Gem: Bottom-Left (Amber/Rose Octahedron)
+    if (gemRef.current) {
+      gemRef.current.position.y = -1.8 + Math.sin(time * 0.9 + 2.0) * 0.14 + mouseY * 0.35;
+      gemRef.current.position.x = -2.8 + Math.cos(time * 0.7 + 0.5) * 0.09 + mouseX * 0.35;
+      gemRef.current.rotation.x += 0.005;
+      gemRef.current.rotation.y -= 0.004;
+    }
+
+    // Sphere 1: Mid-Left (High polish mirror chrome)
     if (sphere1Ref.current) {
-      sphere1Ref.current.position.y = -0.8 + Math.sin(time * 0.85 + 0.5) * 0.14 + mouseY * 0.38;
-      sphere1Ref.current.position.x = -2.4 + Math.cos(time * 0.7 + 2.0) * 0.07 + mouseX * 0.38;
+      sphere1Ref.current.position.y = -0.4 + Math.sin(time * 0.85 + 0.5) * 0.15 + mouseY * 0.4;
+      sphere1Ref.current.position.x = -3.8 + Math.cos(time * 0.7 + 2.0) * 0.08 + mouseX * 0.4;
     }
 
-    // Sphere 2: Top-Right (Medium depth)
+    // Sphere 2: Top-Center-Right
     if (sphere2Ref.current) {
-      sphere2Ref.current.position.y = 1.4 + Math.sin(time * 1.05 + 2.5) * 0.1 + mouseY * 0.18;
-      sphere2Ref.current.position.x = 1.1 + Math.sin(time * 0.8 + 0.5) * 0.05 + mouseX * 0.18;
+      sphere2Ref.current.position.y = 2.3 + Math.sin(time * 1.05 + 2.5) * 0.12 + mouseY * 0.2;
+      sphere2Ref.current.position.x = 1.1 + Math.sin(time * 0.8 + 0.5) * 0.06 + mouseX * 0.2;
     }
 
-    // Sphere 3: Mid-Right (Foreground: moves significantly under mouse)
+    // Sphere 3: Far-Right
     if (sphere3Ref.current) {
-      sphere3Ref.current.position.y = -0.2 + Math.sin(time * 0.95 + 4.0) * 0.08 + mouseY * 0.42;
-      sphere3Ref.current.position.x = 1.8 + Math.cos(time * 0.65 + 1.5) * 0.04 + mouseX * 0.42;
+      sphere3Ref.current.position.y = 1.0 + Math.sin(time * 0.95 + 4.0) * 0.1 + mouseY * 0.35;
+      sphere3Ref.current.position.x = 4.2 + Math.cos(time * 0.65 + 1.5) * 0.06 + mouseX * 0.35;
     }
 
-    // Sphere 4: Bottom-Center (Background depth)
+    // Sphere 4: Bottom-Center-Right
     if (sphere4Ref.current) {
-      sphere4Ref.current.position.y = -2.0 + Math.sin(time * 0.8 + 5.0) * 0.09 + mouseY * 0.09;
-      sphere4Ref.current.position.x = -0.2 + Math.sin(time * 0.95 + 3.0) * 0.05 + mouseX * 0.09;
+      sphere4Ref.current.position.y = -2.4 + Math.sin(time * 0.8 + 5.0) * 0.12 + mouseY * 0.18;
+      sphere4Ref.current.position.x = 1.4 + Math.sin(time * 0.95 + 3.0) * 0.07 + mouseX * 0.18;
     }
   });
 
   return (
     <>
-      {/* Background Color & Fog for smooth blending */}
+      {/* Background Color & Clean Deep Fog */}
       <color attach="background" args={["#000000"]} />
-      <fog attach="fog" args={["#000000", 5, 18]} />
+      <fog attach="fog" args={["#000000", 12, 28]} />
 
       {/* Interactive Ripple Particles */}
-      <InteractiveParticles />
+      <InteractiveParticles isMobile={isMobile} />
 
-      {/* Dim ambient light for soft fill */}
-      <ambientLight intensity={0.25} color="#0d0d16" />
+      {/* Rich ambient fill for visible shadow sides */}
+      <ambientLight intensity={0.65} color="#181a2e" />
 
-      {/* Main Directional key light to define shape contours */}
+      {/* Main Directional key light for crisp highlights */}
       <directionalLight
-        position={[6, 8, 8]}
-        intensity={3.0}
+        position={[6, 9, 7]}
+        intensity={4.5}
         color="#ffffff"
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        castShadow={!isMobile}
+        shadow-mapSize-width={isMobile ? 512 : 1024}
+        shadow-mapSize-height={isMobile ? 512 : 1024}
         shadow-bias={-0.0001}
       />
 
-      {/* Subtle blue-grey fill light from opposite side */}
+      {/* Vibrant Violet/Purple Rim Light */}
       <directionalLight
-        position={[-8, -4, 4]}
-        intensity={0.8}
-        color="#7788aa"
+        position={[-9, 5, 4]}
+        intensity={4.8}
+        color="#9333EA"
       />
 
-      {/* Soft Purple/Violet Rim Light from far left to highlights dark edges */}
+      {/* Vibrant Cyan/Teal Rim Light */}
       <directionalLight
-        position={[-10, 4, -4]}
-        intensity={1.5}
-        color="#8B5CF6"
+        position={[9, -4, 4]}
+        intensity={4.2}
+        color="#06B6D4"
       />
 
-      {/* Main Orange/Amber Point Light in the center of shape cluster */}
+      {/* Warm Golden/Amber Uplight */}
+      <directionalLight
+        position={[0, -6, 3]}
+        intensity={3.2}
+        color="#F59E0B"
+      />
+
+      {/* Dedicated Violet Point Light near Cube 1 */}
       <pointLight
-        ref={amberLight1Ref}
-        position={[0.2, 0.4, -0.8]}
+        ref={violetLightRef}
+        position={[-3.2, 2.0, 1.2]}
+        intensity={65}
+        color="#A855F7"
+        distance={9}
+        decay={2}
+      />
+
+      {/* Dedicated Cyan Point Light near Cube 2 */}
+      <pointLight
+        ref={cyanLightRef}
+        position={[3.2, -0.5, 1.8]}
+        intensity={80}
+        color="#14B8A6"
+        distance={10}
+        decay={2}
+      />
+
+      {/* Amber Point Light for warm bottom accents */}
+      <pointLight
+        ref={amberLightRef}
+        position={[-2.8, -1.8, 1.2]}
         intensity={45}
-        distance={12}
-        decay={1.6}
-        color="#ff6600"
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-bias={-0.0002}
-      />
-
-      {/* Glowing Orange Sphere Point Light */}
-      <pointLight
-        ref={amberLight2Ref}
-        position={[1.6, 1.0, -0.5]}
-        intensity={90}
+        color="#FF9900"
         distance={8}
-        decay={1.6}
-        color="#ffa500"
+        decay={2}
       />
 
-      {/* Point light to cast the orange reflection on the floor */}
-      <pointLight
-        ref={floorLightRef}
-        position={[0, -3.5, 0.8]}
-        intensity={18}
-        distance={6}
-        decay={2.0}
-        color="#ff4400"
-      />
-
-      {/* Parent cluster group */}
+      {/* Floating 3D Shapes Group */}
       <group ref={groupRef}>
-        {/* Cube 1: Top-Left Cube (Satin Metallic Finish) */}
-        <mesh ref={cube1Ref} position={[-1.8, 1.8, -0.5]} rotation={[0.6, -0.5, 0.3]} castShadow receiveShadow>
-          <boxGeometry args={[1.8, 1.8, 1.8]} />
+        {/* Cube 1: Top-Left Matte Obsidian Cube with Glowing Violet Rim */}
+        <group ref={cube1Ref} position={[-3.2, 1.9, 0.2]} rotation={[0.4, 0.6, 0.2]}>
+          <mesh geometry={boxGeom1} castShadow receiveShadow>
+            <meshStandardMaterial
+              color="#1a2038"
+              roughness={0.16}
+              metalness={0.92}
+            />
+          </mesh>
+          <lineSegments geometry={boxEdges1}>
+            <lineBasicMaterial color="#A855F7" transparent opacity={0.95} />
+          </lineSegments>
+        </group>
+
+        {/* Cube 2: Center-Right Hero Feature Cube with Glowing Cyan Rim */}
+        <group ref={cube2Ref} position={[3.1, -0.5, 0.6]} rotation={[-0.4, 0.7, 0.2]}>
+          <mesh geometry={boxGeom2} castShadow receiveShadow>
+            <meshStandardMaterial
+              color="#18243c"
+              roughness={0.12}
+              metalness={0.95}
+            />
+          </mesh>
+          <lineSegments geometry={boxEdges2}>
+            <lineBasicMaterial color="#2DD4BF" transparent opacity={0.95} />
+          </lineSegments>
+        </group>
+
+        {/* Cube 3: Top-Right Cube with Electric Blue Rim */}
+        <group ref={cube3Ref} position={[2.7, 2.2, -0.4]} rotation={[0.5, -0.4, 0.3]}>
+          <mesh geometry={boxGeom3} castShadow receiveShadow>
+            <meshStandardMaterial
+              color="#1c2442"
+              roughness={0.18}
+              metalness={0.9}
+            />
+          </mesh>
+          <lineSegments geometry={boxEdges3}>
+            <lineBasicMaterial color="#38BDF8" transparent opacity={0.9} />
+          </lineSegments>
+        </group>
+
+        {/* Gem: Bottom-Left Octahedron Crystal with Warm Amber Rim */}
+        <group ref={gemRef} position={[-2.8, -1.8, 0.2]} rotation={[0.3, 0.4, 0.5]}>
+          <mesh geometry={gemGeom} castShadow receiveShadow>
+            <meshStandardMaterial
+              color="#2a2238"
+              roughness={0.14}
+              metalness={0.92}
+            />
+          </mesh>
+          <lineSegments geometry={gemEdges}>
+            <lineBasicMaterial color="#F59E0B" transparent opacity={0.95} />
+          </lineSegments>
+        </group>
+
+        {/* Sphere 1: Mid-Left High-Gloss Mirror Sphere */}
+        <mesh
+          ref={sphere1Ref}
+          position={[-3.8, -0.4, 0.5]}
+          castShadow
+          receiveShadow
+        >
+          <sphereGeometry args={[0.62, 32, 32]} />
           <meshStandardMaterial
-            color="#cbd5e1"
-            roughness={0.2}
-            metalness={0.8}
-          />
-        </mesh>
-
-        {/* Cube 2: Center Cube (Premium Refractive Glass) */}
-        <mesh ref={cube2Ref} position={[0.2, -0.2, -0.3]} rotation={[-0.4, 0.5, -0.2]} castShadow receiveShadow>
-          <boxGeometry args={[2.2, 2.2, 2.2]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            transparent={true}
-            transmission={0.9}
-            opacity={1.0}
-            roughness={0.08}
-            metalness={0.05}
-            ior={1.5}
-            thickness={1.8}
-            clearcoat={1.0}
-            clearcoatRoughness={0.1}
-          />
-        </mesh>
-
-        {/* Cube 3: Bottom-Right Cube (Matte Slate Metal) */}
-        <mesh ref={cube3Ref} position={[1.2, -1.8, 0.5]} rotation={[0.3, 0.4, -0.1]} castShadow receiveShadow>
-          <boxGeometry args={[1.3, 1.3, 1.3]} />
-          <meshStandardMaterial
-            color="#94a3b8"
-            roughness={0.4}
-            metalness={0.5}
-          />
-        </mesh>
-
-        {/* Sphere 1: Mid-Left Sphere (Translucent Tinted Glass) */}
-        <mesh ref={sphere1Ref} position={[-2.4, -0.8, 0.5]} castShadow receiveShadow>
-          <sphereGeometry args={[0.9, 32, 32]} />
-          <meshPhysicalMaterial
-            color="#e0e7ff"
-            transparent={true}
-            transmission={0.8}
-            opacity={1.0}
-            roughness={0.15}
-            metalness={0.1}
-            ior={1.45}
-            thickness={1.2}
-          />
-        </mesh>
-
-        {/* Sphere 2: Top-Right Sphere (Glowing Orange Core) */}
-        <mesh ref={sphere2Ref} position={[1.1, 1.4, -0.2]} castShadow receiveShadow>
-          <sphereGeometry args={[0.35, 32, 32]} />
-          <meshStandardMaterial
-            color="#1c1615"
-            emissive="#3a1000"
-            emissiveIntensity={2.5}
-            roughness={0.65}
-            metalness={0.1}
-          />
-        </mesh>
-
-        {/* Sphere 3: Mid-Right Sphere (Polished Mirror Chrome) */}
-        <mesh ref={sphere3Ref} position={[1.8, -0.2, 0.2]} castShadow receiveShadow>
-          <sphereGeometry args={[0.3, 32, 32]} />
-          <meshStandardMaterial
-            color="#ffffff"
-            roughness={0.05}
+            color="#282d48"
+            roughness={0.06}
             metalness={0.98}
           />
         </mesh>
 
-        {/* Sphere 4: Bottom-Center Sphere (Satin White Metal) */}
-        <mesh ref={sphere4Ref} position={[-0.2, -2.0, 0.3]} castShadow receiveShadow>
-          <sphereGeometry args={[0.28, 32, 32]} />
+        {/* Sphere 2: Top-Center-Right Gloss Sphere */}
+        <mesh
+          ref={sphere2Ref}
+          position={[1.1, 2.3, -0.1]}
+          castShadow
+          receiveShadow
+        >
+          <sphereGeometry args={[0.46, 32, 32]} />
           <meshStandardMaterial
-            color="#e2e8f0"
-            roughness={0.15}
-            metalness={0.85}
+            color="#222842"
+            roughness={0.08}
+            metalness={0.96}
+          />
+        </mesh>
+
+        {/* Sphere 3: Far-Right Gloss Sphere */}
+        <mesh
+          ref={sphere3Ref}
+          position={[4.2, 1.0, -0.5]}
+          castShadow
+          receiveShadow
+        >
+          <sphereGeometry args={[0.38, 32, 32]} />
+          <meshStandardMaterial
+            color="#242b46"
+            roughness={0.1}
+            metalness={0.95}
+          />
+        </mesh>
+
+        {/* Sphere 4: Bottom-Center-Right Gloss Sphere */}
+        <mesh
+          ref={sphere4Ref}
+          position={[1.4, -2.4, 0.4]}
+          castShadow
+          receiveShadow
+        >
+          <sphereGeometry args={[0.54, 32, 32]} />
+          <meshStandardMaterial
+            color="#252a44"
+            roughness={0.08}
+            metalness={0.96}
           />
         </mesh>
       </group>
-
-      {/* Studio Floor Plane to capture shadows and light reflections */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -4.5, 0]} receiveShadow>
-        <planeGeometry args={[100, 100]} />
-        <meshStandardMaterial
-          color="#060608"
-          roughness={0.95}
-          metalness={0.02}
-        />
-      </mesh>
     </>
   );
 }
 
-function InteractiveParticles() {
+// Deterministic pseudo-random generator (pure, safe for React 19 compiler)
+function pseudoRandom(seed: number): number {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+function InteractiveParticles({ isMobile = false }: { isMobile?: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const particleCount = 250;
+  const particleCount = isMobile ? 80 : 200;
   
-  // Initialize positions, velocities, and matching theme colors
-  const { positions, basePositions, velocities, colors } = useMemo(() => {
+  // Initialize positions and matching theme colors deterministically
+  const { positions, basePositions, colors } = useMemo(() => {
     const pos = new Float32Array(particleCount * 3);
     const base = new Float32Array(particleCount * 3);
-    const vels = new Float32Array(particleCount * 3);
     const cols = new Float32Array(particleCount * 3);
     
-    // Theme colors: Teal, Purple, Amber
+    // Theme colors: Vibrant Cyan, Purple, Amber, Sky Blue
     const colorsList = [
-      new THREE.Color("#5EEAD4"), // Teal
-      new THREE.Color("#8B5CF6"), // Purple
-      new THREE.Color("#F2B84B"), // Amber
+      new THREE.Color("#2DD4BF"), // Teal / Cyan
+      new THREE.Color("#A855F7"), // Purple / Violet
+      new THREE.Color("#F59E0B"), // Amber / Gold
+      new THREE.Color("#38BDF8"), // Electric Sky
     ];
     
     for (let i = 0; i < particleCount; i++) {
-      const x = (Math.random() - 0.5) * 18;
-      const y = (Math.random() - 0.5) * 11;
-      const z = (Math.random() - 0.5) * 5;
+      const r1 = pseudoRandom(i * 13.37 + 1.1);
+      const r2 = pseudoRandom(i * 27.81 + 2.2);
+      const r3 = pseudoRandom(i * 41.19 + 3.3);
+      const r7 = pseudoRandom(i * 97.23 + 7.7);
+
+      const x = (r1 - 0.5) * 20;
+      const y = (r2 - 0.5) * 12;
+      const z = (r3 - 0.5) * 5;
       
       pos[i * 3] = x;
       pos[i * 3 + 1] = y;
@@ -309,18 +389,14 @@ function InteractiveParticles() {
       base[i * 3 + 1] = y;
       base[i * 3 + 2] = z;
       
-      vels[i * 3] = (Math.random() - 0.5) * 0.006;
-      vels[i * 3 + 1] = (Math.random() - 0.5) * 0.006;
-      vels[i * 3 + 2] = (Math.random() - 0.5) * 0.004;
-      
-      const color = colorsList[Math.floor(Math.random() * colorsList.length)];
+      const color = colorsList[Math.floor(r7 * colorsList.length)];
       cols[i * 3] = color.r;
       cols[i * 3 + 1] = color.g;
       cols[i * 3 + 2] = color.b;
     }
     
-    return { positions: pos, basePositions: base, velocities: vels, colors: cols };
-  }, []);
+    return { positions: pos, basePositions: base, colors: cols };
+  }, [particleCount]);
 
   useFrame((state) => {
     if (!pointsRef.current) return;
@@ -354,7 +430,7 @@ function InteractiveParticles() {
       const threshold = 2.4;
       let targetX = bx;
       let targetY = by;
-      let targetZ = bz;
+      const targetZ = bz;
       
       if (dist < threshold) {
         const force = (threshold - dist) / threshold;
@@ -388,10 +464,10 @@ function InteractiveParticles() {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.065}
+        size={0.075}
         vertexColors
         transparent
-        opacity={0.7}
+        opacity={0.8}
         sizeAttenuation={true}
         depthWrite={false}
         blending={THREE.AdditiveBlending}

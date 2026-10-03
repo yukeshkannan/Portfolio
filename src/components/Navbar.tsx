@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
 
@@ -99,7 +100,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 border-b border-white/[0.05] backdrop-blur-md py-4 px-6 md:px-12 flex justify-between items-center">
       {/* Brand Logo 'Yukesh._.' */}
-      <a
+      <Link
         href="/#home"
         onClick={(e) => handleNavClick(e, "/#home", "home")}
         className="font-mono text-xl md:text-2xl font-bold tracking-tight text-[#4FD1C5] flex items-center select-none"
@@ -114,7 +115,7 @@ export default function Navbar() {
           _
         </motion.span>
         <span className="text-white">.</span>
-      </a>
+      </Link>
 
       {/* Navigation Links */}
       <nav className="flex items-center gap-6 md:gap-10 overflow-x-auto scrollbar-none max-w-full pl-4">

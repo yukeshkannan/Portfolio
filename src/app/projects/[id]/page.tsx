@@ -10,7 +10,6 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   const { id } = React.use(params);
   const currentIndex = PROJECTS_DATA.findIndex((p) => p.id === id);
   const project = PROJECTS_DATA[currentIndex];
-
   const [viewMode, setViewMode] = useState<"desktop" | "mobile">("desktop");
   const [iframeKey, setIframeKey] = useState(0);
   const [isBooting, setIsBooting] = useState(true);
@@ -18,7 +17,6 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
 
   // Trigger boot sequence on mount and viewMode toggle
   useEffect(() => {
-    setIsBooting(true);
     const timer = setTimeout(() => {
       setIsBooting(false);
     }, 2500);
@@ -44,17 +42,14 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   const prevProjectIndex = (currentIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length;
   const prevProject = PROJECTS_DATA[prevProjectIndex];
 
-  const handleRefresh = () => {
-    setIframeKey((prev) => prev + 1);
+  const handleViewModeChange = (mode: "desktop" | "mobile") => {
+    setViewMode(mode);
+    setIsBooting(true);
   };
 
-  // Convert Hex to RGBA utility
-  const getRgba = (hex: string, alpha: number) => {
-    const cleanHex = hex.replace("#", "");
-    const r = parseInt(cleanHex.substring(0, 2), 16);
-    const g = parseInt(cleanHex.substring(2, 4), 16);
-    const b = parseInt(cleanHex.substring(4, 6), 16);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  const handleRefresh = () => {
+    setIsBooting(true);
+    setIframeKey((prev) => prev + 1);
   };
 
   return (
@@ -215,7 +210,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               isLightMode ? "border-neutral-300 bg-white/90" : "border-brand-border/60 bg-brand-card"
             }`}>
               <button
-                onClick={() => setViewMode("desktop")}
+                onClick={() => handleViewModeChange("desktop")}
                 className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all duration-250 cursor-pointer ${
                   viewMode === "desktop"
                     ? isLightMode ? "bg-neutral-200 text-neutral-950 border border-neutral-300" : "bg-[#000000] text-white border border-brand-border"
@@ -226,7 +221,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                 Desktop
               </button>
               <button
-                onClick={() => setViewMode("mobile")}
+                onClick={() => handleViewModeChange("mobile")}
                 className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all duration-250 cursor-pointer ${
                   viewMode === "mobile"
                     ? isLightMode ? "bg-neutral-200 text-neutral-950 border border-neutral-300" : "bg-[#000000] text-white border border-brand-border"

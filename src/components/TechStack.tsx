@@ -1,19 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import TechStack3D from "./TechStack3D";
 import {
   Atom,
-  Server,
   Database,
   Layers,
   Code2,
   Workflow,
   Cpu,
   Globe,
-  Zap,
-  HardDrive,
   RefreshCw,
   Terminal,
   Shield,

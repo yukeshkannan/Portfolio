@@ -44,10 +44,9 @@ export default function Hero() {
       {/* Dynamic React Three Fiber 3D Background */}
       <ThreeBackground />
 
-      {/* Overlay vignette/fade layers optimized for typography contrast and depth */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0.85)_100%)] pointer-events-none z-1" />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-transparent to-brand-bg/70 pointer-events-none z-1" />
-      <div className="absolute inset-0 bg-brand-bg/25 pointer-events-none z-1" />
+      {/* Subtle depth vignette that protects typography legibility while letting 3D shapes shine */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.65)_100%)] pointer-events-none z-1" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/90 via-transparent to-brand-bg/40 pointer-events-none z-1" />
 
       {/* Main Single Column Center Layout Content */}
       <div className="max-w-4xl w-full mx-auto relative z-10 flex flex-col items-center justify-center text-center pt-8">
@@ -72,6 +71,51 @@ export default function Hero() {
           >
             {PORTFOLIO_CONFIG.role}
           </motion.p>
+
+          {/* Quick Action CTA Buttons */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 flex flex-wrap items-center justify-center gap-4 z-20"
+          >
+            {/* 1. Explore Projects Button */}
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.getElementById("projects");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="relative group px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_0_25px_rgba(139,92,246,0.35)] hover:shadow-[0_0_35px_rgba(139,92,246,0.55)] active:scale-95 flex items-center gap-2 cursor-pointer border border-brand-accent/50"
+            >
+              <span>Explore Projects</span>
+              <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            </a>
+
+            {/* 2. Download Resume / CV Button */}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative group px-6 py-3 rounded-xl border border-white/15 bg-black/50 hover:bg-[#0f1420] hover:border-[#4FD1C5]/60 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_25px_rgba(79,209,197,0.2)] active:scale-95 flex items-center gap-2.5 cursor-pointer backdrop-blur-md"
+            >
+              <svg 
+                className="w-4 h-4 text-[#4FD1C5] group-hover:scale-110 transition-transform" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+              <span>Download CV</span>
+              <span className="text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </a>
+          </motion.div>
         </motion.div>
       </div>
 

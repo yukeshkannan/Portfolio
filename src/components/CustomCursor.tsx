@@ -15,16 +15,38 @@ export default function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
   const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
   const [snappedElement, setSnappedElement] = useState<SnappedDetails | null>(null);
+  const [isOverPhone, setIsOverPhone] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
 
+    const checkPhoneElement = (el: Element | null) => {
+      return Boolean(el?.closest?.(".iphone-no-cursor, [data-no-cursor='true']"));
+    };
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
+      const targetEl = (e.target as Element)?.closest ? (e.target as Element) : (e.target as Node)?.parentElement;
+      if (checkPhoneElement(targetEl as Element)) {
+        setIsOverPhone(true);
+        setSnappedElement(null);
+      } else {
+        setIsOverPhone(false);
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest("a, button, [role='button'], .magnetic-snap");
+      const targetEl = (e.target as Element)?.closest ? (e.target as Element) : (e.target as Node)?.parentElement;
+      // Never snap or draw cyan border over the iPhone simulator elements
+      if (checkPhoneElement(targetEl as Element)) {
+        setIsOverPhone(true);
+        setSnappedElement(null);
+        return;
+      }
+
+      setIsOverPhone(false);
+
+      const target = (targetEl as Element)?.closest?.("a, button, [role='button'], .magnetic-snap");
       if (target) {
         const rect = target.getBoundingClientRect();
         const style = window.getComputedStyle(target);
@@ -63,7 +85,8 @@ export default function CustomCursor() {
         animate={{
           x: mousePos.x - 3,
           y: mousePos.y - 3,
-          scale: isSnapped ? 0 : 1, // Hides the dot when snapped to focus on the button border
+          scale: isSnapped || isOverPhone ? 0 : 1, // Hides the dot when snapped or over the phone
+          opacity: isOverPhone ? 0 : 1,
         }}
         transition={{ type: "spring", stiffness: 1200, damping: 40, mass: 0.05 }}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-brand-accent pointer-events-none z-50 hidden md:block shadow-[0_0_8px_#8B5CF6]"
@@ -79,6 +102,7 @@ export default function CustomCursor() {
           borderRadius: isSnapped ? snappedElement.borderRadius : "50%",
           borderColor: isSnapped ? "#4FD1C5" : "rgba(139, 92, 246, 0.35)",
           backgroundColor: isSnapped ? "rgba(79, 209, 197, 0.04)" : "rgba(0,0,0,0)",
+          opacity: isOverPhone ? 0 : 1,
         }}
         transition={{
           type: "spring",

@@ -348,19 +348,22 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         {/* ROW 1: FRONTEND CYLINDER (y = -105px) */}
         {frontendItems.map((item, index) => {
           const activeGlow = getRgbaGlow(item.glowColor || "#8B5CF6", 0.25);
+          const isRowDimmed = activeLayer !== null && activeLayer !== 0;
           return (
             <div
               key={`row1-${item.name}`}
               ref={(el) => {
                 itemRefsRow1.current[index] = el;
               }}
+              onMouseEnter={() => setActiveLayer(0)}
+              onMouseLeave={() => setActiveLayer(null)}
               style={{
                 position: "absolute",
                 transformStyle: "preserve-3d",
-                // @ts-ignore
-                "--glow-color": activeGlow,
-                transition: "box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
-              }}
+                opacity: isRowDimmed ? 0.3 : 1,
+                ["--glow-color" as string]: activeGlow,
+                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
+              } as React.CSSProperties}
               className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-brand-accent hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
             >
               <span 
@@ -386,19 +389,22 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         {/* ROW 2: BACKEND CYLINDER (y = -35px) */}
         {backendItems.map((item, index) => {
           const activeGlow = getRgbaGlow(item.glowColor || "#10B981", 0.25);
+          const isRowDimmed = activeLayer !== null && activeLayer !== 1;
           return (
             <div
               key={`row2-${item.name}`}
               ref={(el) => {
                 itemRefsRow2.current[index] = el;
               }}
+              onMouseEnter={() => setActiveLayer(1)}
+              onMouseLeave={() => setActiveLayer(null)}
               style={{
                 position: "absolute",
                 transformStyle: "preserve-3d",
-                // @ts-ignore
-                "--glow-color": activeGlow,
-                transition: "box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
-              }}
+                opacity: isRowDimmed ? 0.3 : 1,
+                ["--glow-color" as string]: activeGlow,
+                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
+              } as React.CSSProperties}
               className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#10B981] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
             >
               <span 
@@ -424,19 +430,22 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         {/* ROW 3: ARCHITECTURE CYLINDER (y = 35px) */}
         {architectureItems.map((item, index) => {
           const activeGlow = getRgbaGlow(item.glowColor || "#F59E0B", 0.25);
+          const isRowDimmed = activeLayer !== null && activeLayer !== 2;
           return (
             <div
               key={`row3-${index}-${item.name}`}
               ref={(el) => {
                 itemRefsRow3.current[index] = el;
               }}
+              onMouseEnter={() => setActiveLayer(2)}
+              onMouseLeave={() => setActiveLayer(null)}
               style={{
                 position: "absolute",
                 transformStyle: "preserve-3d",
-                // @ts-ignore
-                "--glow-color": activeGlow,
-                transition: "box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
-              }}
+                opacity: isRowDimmed ? 0.3 : 1,
+                ["--glow-color" as string]: activeGlow,
+                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
+              } as React.CSSProperties}
               className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#F59E0B] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
             >
               <span 
@@ -462,19 +471,22 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         {/* ROW 4: CLOUD CYLINDER (y = 105px) */}
         {cloudItems.map((item, index) => {
           const activeGlow = getRgbaGlow(item.glowColor || "#3B82F6", 0.25);
+          const isRowDimmed = activeLayer !== null && activeLayer !== 3;
           return (
             <div
               key={`row4-${item.name}`}
               ref={(el) => {
                 itemRefsRow4.current[index] = el;
               }}
+              onMouseEnter={() => setActiveLayer(3)}
+              onMouseLeave={() => setActiveLayer(null)}
               style={{
                 position: "absolute",
                 transformStyle: "preserve-3d",
-                // @ts-ignore
-                "--glow-color": activeGlow,
-                transition: "box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
-              }}
+                opacity: isRowDimmed ? 0.3 : 1,
+                ["--glow-color" as string]: activeGlow,
+                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
+              } as React.CSSProperties}
               className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#3B82F6] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
             >
               <span 
