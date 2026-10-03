@@ -39,7 +39,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden bg-brand-bg relative w-full"
+      className="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 overflow-hidden bg-brand-bg relative w-full"
     >
       {/* Dynamic React Three Fiber 3D Background */}
       <ThreeBackground />
@@ -49,7 +49,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/90 via-transparent to-brand-bg/40 pointer-events-none z-1" />
 
       {/* Main Single Column Center Layout Content */}
-      <div className="max-w-4xl w-full mx-auto relative z-10 flex flex-col items-center justify-center text-center pt-8">
+      <div className="max-w-4xl w-full mx-auto relative z-10 flex flex-col items-center justify-center text-center pt-4 sm:pt-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -59,7 +59,7 @@ export default function Hero() {
           {/* Giant Centered Name with premium hover-glow micro-interaction */}
           <motion.h1
             variants={itemVariants}
-            className="font-display font-black text-6xl sm:text-8xl lg:text-9xl text-white tracking-wide uppercase leading-[0.95] mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)] hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.22)] transition-all duration-700 cursor-default select-none"
+            className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight sm:tracking-wide uppercase leading-[0.95] mb-4 sm:mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.55)] hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.22)] transition-all duration-700 cursor-default select-none"
           >
             {PORTFOLIO_CONFIG.fullName}
           </motion.h1>
@@ -67,7 +67,7 @@ export default function Hero() {
           {/* Premium Centered Job Role with refined tracking */}
           <motion.p
             variants={itemVariants}
-            className="font-mono text-xs sm:text-sm md:text-base lg:text-lg text-white tracking-[0.26em] uppercase font-extrabold select-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]"
+            className="font-mono text-[10.5px] sm:text-xs md:text-sm lg:text-base text-zinc-300 tracking-[0.14em] sm:tracking-[0.22em] md:tracking-[0.26em] uppercase font-bold select-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] max-w-[290px] sm:max-w-xl md:max-w-3xl leading-relaxed"
           >
             {PORTFOLIO_CONFIG.role}
           </motion.p>
@@ -75,7 +75,7 @@ export default function Hero() {
           {/* Quick Action CTA Buttons */}
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4 z-20"
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none z-20"
           >
             {/* 1. Explore Projects Button */}
             <a
@@ -85,7 +85,7 @@ export default function Hero() {
                 const el = document.getElementById("projects");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="relative group px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_0_25px_rgba(139,92,246,0.35)] hover:shadow-[0_0_35px_rgba(139,92,246,0.55)] active:scale-95 flex items-center gap-2 cursor-pointer border border-brand-accent/50"
+              className="relative group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_0_25px_rgba(139,92,246,0.35)] hover:shadow-[0_0_35px_rgba(139,92,246,0.55)] active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-brand-accent/50"
             >
               <span>Explore Projects</span>
               <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
@@ -96,7 +96,7 @@ export default function Hero() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group px-6 py-3 rounded-xl border border-white/15 bg-black/50 hover:bg-[#0f1420] hover:border-[#4FD1C5]/60 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_25px_rgba(79,209,197,0.2)] active:scale-95 flex items-center gap-2.5 cursor-pointer backdrop-blur-md"
+              className="relative group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-white/15 bg-black/50 hover:bg-[#0f1420] hover:border-[#4FD1C5]/60 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_25px_rgba(79,209,197,0.2)] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
             >
               <svg 
                 className="w-4 h-4 text-[#4FD1C5] group-hover:scale-110 transition-transform" 
@@ -120,7 +120,7 @@ export default function Hero() {
       </div>
 
       {/* Bouncing Mouse Scroll Down Indicator at Bottom */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center justify-center gap-3 select-none pointer-events-none">
+      <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center justify-center gap-2.5 select-none pointer-events-none">
         <span className="font-mono text-[9px] uppercase tracking-[0.32em] text-brand-text-muted/80 drop-shadow-[0_0_8px_rgba(0,0,0,0.5)]">
           scroll
         </span>

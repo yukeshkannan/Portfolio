@@ -18,6 +18,8 @@
 /* Base styles */
 * {
   caret-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
 }
 
 input, textarea, [contenteditable="true"] {
@@ -26,12 +28,15 @@ input, textarea, [contenteditable="true"] {
 
 html {
   scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
   background-color: #000000;
   color: #EAEFF7;
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  max-width: 100vw;
   overflow-x: hidden;
 }
 

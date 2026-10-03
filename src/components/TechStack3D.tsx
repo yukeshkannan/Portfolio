@@ -105,10 +105,12 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
-      if (w < 640) {
-        setRadius(140); // Mobile (compact)
+      if (w < 380) {
+        setRadius(108); // Compact mobile
+      } else if (w < 640) {
+        setRadius(128); // Regular mobile
       } else if (w < 1024) {
-        setRadius(190); // Tablet
+        setRadius(185); // Tablet
       } else {
         setRadius(270); // Desktop
       }
@@ -325,7 +327,7 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         if (isDragging.current) isDragging.current = false;
       }}
       style={{ perspective: "1000px" }}
-      className="relative w-full h-[380px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none touch-none cursor-grab active:cursor-grabbing overflow-hidden"
+      className="relative w-full h-[340px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden"
     >
       {/* 1. Dynamic Vertical Projector Scan Glow */}
       <div 

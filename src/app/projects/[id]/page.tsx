@@ -53,7 +53,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   };
 
   return (
-    <div className={`min-h-screen ${isLightMode ? "bg-[#f5f5f7] text-neutral-900" : "bg-[#000000] text-brand-text-primary"} py-12 md:py-16 px-6 md:px-12 relative overflow-hidden transition-colors duration-500`}>
+    <div className={`min-h-screen ${isLightMode ? "bg-[#f5f5f7] text-neutral-900" : "bg-[#000000] text-brand-text-primary"} py-8 sm:py-12 md:py-16 px-4 sm:px-6 md:px-12 relative overflow-hidden transition-colors duration-500`}>
       {/* Dynamic Keyframe Styles for sweeps and glows */}
       <style>{`
         @keyframes lightSweep {
@@ -84,8 +84,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        {/* Top-left Back navigation circle button & animated text */}
-        <div className="mb-6 flex justify-start">
+        {/* Top Back navigation circle button & mobile theme toggle */}
+        <div className="mb-6 flex justify-between items-center">
           <motion.div
             initial="initial"
             whileHover="hover"
@@ -96,12 +96,12 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               className="flex items-center gap-3 text-brand-text-muted hover:text-white select-none group/back"
             >
               {/* Circular Arrow Button (Metallic titanium border on hover) */}
-              <div className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 transform group-hover/back:-translate-x-0.5 shadow-sm shrink-0 ${
+              <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all duration-300 transform group-hover/back:-translate-x-0.5 shadow-sm shrink-0 ${
                 isLightMode 
                   ? "border-neutral-300 bg-white/80 text-neutral-600 group-hover/back:text-neutral-900 group-hover/back:border-neutral-400 group-hover/back:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
                   : "border-brand-border/60 bg-[#0c0c10]/80 text-brand-text-muted group-hover/back:text-white group-hover/back:border-brand-accent/40 group-hover/back:shadow-[0_0_15px_rgba(139,92,246,0.12)]"
               }`}>
-                <ArrowLeft size={20} className="transform group-hover/back:-translate-x-0.5 transition-transform duration-300" />
+                <ArrowLeft size={18} className="transform group-hover/back:-translate-x-0.5 transition-transform duration-300" />
               </div>
 
               {/* Animated Text appearing letter-by-letter next to the button */}
@@ -130,6 +130,19 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               </div>
             </Link>
           </motion.div>
+
+          {/* Compact Mobile Theme Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsLightMode(!isLightMode)}
+            className={`md:hidden px-3 py-1.5 rounded-full border text-[11px] font-mono font-medium transition-all shadow-sm ${
+              isLightMode
+                ? "border-neutral-300 bg-white text-neutral-800"
+                : "border-brand-border/80 bg-[#0c0c10] text-brand-text-muted hover:text-white"
+            }`}
+          >
+            {isLightMode ? "☀ Light" : "🌙 Dark"}
+          </button>
         </div>
 
         {/* Project Header Zone */}
@@ -242,7 +255,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
 
             {/* Physical Side Buttons for iPhone mockup */}
             {viewMode === "mobile" && (
-              <>
+              <div className="hidden sm:block">
                 {/* Left Side: Ring/Silent switch and Volume keys (Metallic grey gradient) */}
                 <div className="absolute left-[calc(50%-171px)] top-[145px] w-[3.5px] h-5 bg-gradient-to-b from-neutral-600 to-neutral-800 rounded-l border border-neutral-700/50 shadow z-0" />
                 <div className="absolute left-[calc(50%-171px)] top-[180px] w-[3.5px] h-10 bg-gradient-to-b from-neutral-600 to-neutral-800 rounded-l border border-neutral-700/50 shadow z-0" />
@@ -250,7 +263,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                 
                 {/* Right Side: Power/Sleep key */}
                 <div className="absolute right-[calc(50%-171px)] top-[200px] w-[3.5px] h-14 bg-gradient-to-b from-neutral-600 to-neutral-800 rounded-r border border-neutral-700/50 shadow z-0" />
-              </>
+              </div>
             )}
 
             {/* Viewport container transitions between realistic MacBook Pro screen and iPhone casing with Framer Motion spring layout morphing */}
@@ -259,8 +272,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               transition={{ type: "spring", stiffness: 200, damping: 24, mass: 1 }}
               className={`relative flex flex-col bg-[#000000] shadow-[0_30px_70px_rgba(0,0,0,0.85)] select-none overflow-hidden transition-all duration-500 z-10 ${
                 viewMode === "mobile"
-                  ? "w-[325px] h-[660px] rounded-[50px] border-[9px] border-neutral-900 ring-[3px] ring-neutral-800/80"
-                  : "w-full max-w-[960px] h-[550px] rounded-t-2xl rounded-b-[4px] border-[12px] border-neutral-900"
+                  ? "w-[275px] sm:w-[325px] h-[570px] sm:h-[660px] rounded-[42px] sm:rounded-[50px] border-[7px] sm:border-[9px] border-neutral-900 ring-[2px] sm:ring-[3px] ring-neutral-800/80"
+                  : "w-full max-w-[960px] h-[280px] sm:h-[420px] md:h-[550px] rounded-t-2xl rounded-b-[4px] border-[8px] sm:border-[12px] border-neutral-900"
               }`}
             >
               {/* Webcam Lens Overlay for MacBook Pro camera (only visible in desktop bezel center) */}
@@ -438,8 +451,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
         </div>
       </div> {/* Close max-w-6xl mx-auto relative z-10 */}
 
-      {/* Floating Vertical Light/Dark Theme Toggle (Left Center, Only shown in project details page) */}
-      <div className="fixed left-4 md:left-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center">
+      {/* Floating Vertical Light/Dark Theme Toggle (Left Center, Only shown on desktop md:) */}
+      <div className="hidden md:flex fixed left-4 md:left-6 top-1/2 -translate-y-1/2 z-50 flex-col items-center">
         <div className={`w-[34px] h-[110px] rounded-full p-[3px] relative flex flex-col justify-between items-center shadow-lg cursor-pointer select-none transition-all duration-500 ${
           isLightMode ? "bg-neutral-200 border border-neutral-300" : "bg-[#131316] border border-brand-border/60"
         }`}>
@@ -474,8 +487,8 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      {/* Dynamic Next/Prev Project Navigation Card (Positioned exactly 10px from the screen edge) */}
-      <div className="w-full px-[10px] flex justify-end pb-16 relative z-10">
+      {/* Dynamic Next/Prev Project Navigation Card */}
+      <div className="w-full px-2 sm:px-[10px] flex justify-center sm:justify-end pb-12 sm:pb-16 relative z-10">
         <div className={`w-full border-t pt-10 flex justify-end transition-colors duration-500 ${isLightMode ? "border-neutral-300" : "border-brand-border/40"}`}>
           <div className="relative w-full max-w-[320px] h-[130px] rounded-2xl bg-white border border-neutral-200 overflow-hidden shadow-lg transition-all duration-500 group select-none flex flex-col justify-between p-5 text-left text-black hover:border-transparent">
             {/* Hover Background Glow Overlay */}

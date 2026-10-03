@@ -243,25 +243,25 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-28 px-6 md:px-12 bg-brand-bg relative w-full flex items-center justify-center overflow-hidden scroll-mt-20"
+      className="py-16 sm:py-28 px-4 sm:px-6 md:px-12 bg-brand-bg relative w-full flex items-center justify-center overflow-hidden scroll-mt-20"
     >
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[500px] h-[500px] rounded-full blur-[140px] bg-brand-accent/5 pointer-events-none" />
 
       <div className="max-w-6xl w-full mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           {/* Left Column (5 cols): Clean Editorial Contact Details */}
           <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#4FD1C5] font-semibold mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#4FD1C5] font-semibold mb-2 sm:mb-3">
               05 // CONTACT
             </span>
 
-            <h2 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight uppercase leading-[1.05] mb-4">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight uppercase leading-[1.08] mb-3 sm:mb-4">
               Let&apos;s build something solid.
             </h2>
 
-            <p className="font-sans text-sm sm:text-base text-zinc-400 font-light leading-relaxed max-w-md mb-8">
+            <p className="font-sans text-sm sm:text-base text-zinc-400 font-light leading-relaxed max-w-md mb-6 sm:mb-8">
               Available for full-time engineering roles, scalable full-stack system architectures, and production web applications.
             </p>
 
@@ -347,7 +347,7 @@ export default function Contact() {
                 transition: "transform 0.18s cubic-bezier(0.2, 0, 0, 1)",
               }}
               data-no-cursor="true"
-              className="iphone-no-cursor relative w-[280px] sm:w-[290px] h-[555px] select-none cursor-default mx-auto"
+              className="iphone-no-cursor relative w-[270px] sm:w-[290px] h-[535px] sm:h-[555px] select-none cursor-default mx-auto"
             >
               {/* Subtle Side Hardware Keys (Seamless Metallic) */}
               <div

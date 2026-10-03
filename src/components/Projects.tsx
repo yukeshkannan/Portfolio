@@ -33,7 +33,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           </div>
 
           {/* Details Section inside the card container */}
-          <div className={`p-6 text-left flex flex-col justify-between flex-grow ${isLarge ? "md:p-8 md:w-[42%]" : ""}`}>
+          <div className={`p-5 sm:p-6 text-left flex flex-col justify-between flex-grow ${isLarge ? "md:p-8 md:w-[42%]" : ""}`}>
             <div className="flex flex-col justify-center h-full">
               <h3 className="font-display font-bold text-lg md:text-xl text-white group-hover:text-brand-accent transition-colors duration-250 tracking-tight leading-snug">
                 {project.title}
@@ -41,14 +41,14 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
               
               {/* Show project description only on large cards */}
               {isLarge && (
-                <p className="text-xs text-brand-text-muted mt-3 line-clamp-3 md:line-clamp-4 leading-relaxed font-sans font-light">
+                <p className="text-xs text-brand-text-muted mt-2 sm:mt-3 line-clamp-3 md:line-clamp-4 leading-relaxed font-sans font-light">
                   {project.description}
                 </p>
               )}
 
               {/* Show tech tags as badges in large cards */}
               {isLarge && project.tech && (
-                <div className="flex flex-wrap gap-1.5 mt-4">
+                <div className="flex flex-wrap gap-1.5 mt-3 sm:mt-4">
                   {project.tech.slice(0, 3).map((t) => (
                     <span key={t} className="font-mono text-[9px] px-2 py-0.5 rounded bg-brand-bg text-brand-text-muted border border-brand-border/60">
                       {t}
@@ -60,15 +60,18 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             
             {/* Micro-interaction sliding height container */}
             <div className="relative overflow-hidden h-5 mt-4 shrink-0">
-              {/* Normal State: Category (Slides up and fades out on hover) */}
-              <div className="transform group-hover:-translate-y-5 transition-all duration-300 ease-in-out opacity-100 group-hover:opacity-0 flex items-center">
+              {/* Normal State: Category (Slides up on desktop hover, shows on mobile) */}
+              <div className="transform group-hover:-translate-y-5 transition-all duration-300 ease-in-out opacity-100 group-hover:opacity-0 flex items-center justify-between">
                 <span className="font-sans text-xs font-semibold text-brand-text-muted">
                   {project.displayCategory || project.category}
                 </span>
+                <span className="font-mono text-[11px] text-brand-accent/80 md:hidden flex items-center gap-1">
+                  View ↗
+                </span>
               </div>
               
-              {/* Hover State: Show Project action (Fades in and slides up from below on hover) */}
-              <div className="absolute inset-0 transform translate-y-5 group-hover:translate-y-0 transition-all duration-300 ease-in-out opacity-0 group-hover:opacity-100 flex items-center">
+              {/* Hover State: Show Project action (Fades in on hover) */}
+              <div className="absolute inset-0 transform translate-y-5 group-hover:translate-y-0 transition-all duration-300 ease-in-out opacity-0 group-hover:opacity-100 hidden md:flex items-center">
                 <span className="font-mono text-xs font-semibold text-brand-accent flex items-center gap-1.5">
                   Show project <span className="tracking-tighter">──→</span>
                 </span>
@@ -94,57 +97,59 @@ export default function Projects() {
   const sysCount = projects.filter(p => p.category === "System Design").length;
 
   return (
-    <section id="projects" className="py-32 px-6 md:px-12 bg-brand-bg relative scroll-mt-20">
+    <section id="projects" className="py-20 sm:py-32 px-4 sm:px-6 md:px-12 bg-brand-bg relative scroll-mt-20">
       <div className="max-w-6xl w-full mx-auto">
         {/* Section Header */}
-        <div className="mb-16 text-left">
-          <h2 className="font-display font-semibold text-3xl md:text-4xl text-brand-text-primary mb-4 tracking-tight">
+        <div className="mb-10 sm:mb-16 text-left">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-brand-text-primary mb-3 sm:mb-4 tracking-tight">
             Projects
           </h2>
           <div className="w-12 h-1 bg-brand-accent rounded" />
         </div>
 
-        {/* Filter Section matching tamalsen.dev exact typography */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-16 text-left select-none font-mono text-sm border-b border-brand-border/60 pb-6">
-          <span className="text-brand-text-muted">Filter by</span>
+        {/* Filter Section with sleek responsive pills */}
+        <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-10 sm:mb-16 text-left select-none font-mono text-xs sm:text-sm border-b border-brand-border/60 pb-5 sm:pb-6">
+          <span className="text-brand-text-muted text-xs mr-1 hidden sm:inline">Filter:</span>
           
           {/* All */}
           <button
             onClick={() => setFilter("All")}
-            className={`transition-colors duration-250 flex items-center gap-1 cursor-pointer ${
-              filter === "All" ? "text-brand-accent font-semibold" : "text-brand-text-muted hover:text-white"
+            className={`py-1.5 px-3 rounded-lg border transition-all duration-250 flex items-center gap-1.5 cursor-pointer text-xs ${
+              filter === "All"
+                ? "bg-[#4FD1C5]/10 border-[#4FD1C5]/40 text-[#4FD1C5] font-semibold shadow-[0_0_12px_rgba(79,209,197,0.12)]"
+                : "border-brand-border/40 bg-brand-card/40 text-brand-text-muted hover:text-white hover:border-brand-border/80"
             }`}
           >
-            All <sup className="text-[10px] text-brand-text-muted/70">{totalCount.toString().padStart(2, '0')}</sup>
+            All <sup className="text-[9px] opacity-75">{totalCount.toString().padStart(2, '0')}</sup>
           </button>
-          
-          <span className="text-brand-border/80">/</span>
 
           {/* Web Development */}
           <button
             onClick={() => setFilter("Web Development")}
-            className={`transition-colors duration-250 flex items-center gap-1 cursor-pointer ${
-              filter === "Web Development" ? "text-brand-accent font-semibold" : "text-brand-text-muted hover:text-white"
+            className={`py-1.5 px-3 rounded-lg border transition-all duration-250 flex items-center gap-1.5 cursor-pointer text-xs ${
+              filter === "Web Development"
+                ? "bg-[#4FD1C5]/10 border-[#4FD1C5]/40 text-[#4FD1C5] font-semibold shadow-[0_0_12px_rgba(79,209,197,0.12)]"
+                : "border-brand-border/40 bg-brand-card/40 text-brand-text-muted hover:text-white hover:border-brand-border/80"
             }`}
           >
-            Web Development <sup className="text-[10px] text-brand-text-muted/70">{webCount.toString().padStart(2, '0')}</sup>
+            Web Apps <sup className="text-[9px] opacity-75">{webCount.toString().padStart(2, '0')}</sup>
           </button>
-
-          <span className="text-brand-border/80">/</span>
 
           {/* System Design */}
           <button
             onClick={() => setFilter("System Design")}
-            className={`transition-colors duration-250 flex items-center gap-1 cursor-pointer ${
-              filter === "System Design" ? "text-brand-accent font-semibold" : "text-brand-text-muted hover:text-white"
+            className={`py-1.5 px-3 rounded-lg border transition-all duration-250 flex items-center gap-1.5 cursor-pointer text-xs ${
+              filter === "System Design"
+                ? "bg-[#4FD1C5]/10 border-[#4FD1C5]/40 text-[#4FD1C5] font-semibold shadow-[0_0_12px_rgba(79,209,197,0.12)]"
+                : "border-brand-border/40 bg-brand-card/40 text-brand-text-muted hover:text-white hover:border-brand-border/80"
             }`}
           >
-            System Design <sup className="text-[10px] text-brand-text-muted/70">{sysCount.toString().padStart(2, '0')}</sup>
+            System Design <sup className="text-[9px] opacity-75">{sysCount.toString().padStart(2, '0')}</sup>
           </button>
         </div>
 
         {/* Bento Grid layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch w-full">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />

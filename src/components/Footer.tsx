@@ -10,8 +10,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-brand-bg py-12 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-brand-bg py-10 sm:py-12 px-4 sm:px-6 md:px-12 border-t border-white/[0.04]">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
         {/* Name and Copyright */}
         <div className="text-center md:text-left">
           <span className="font-display font-medium text-sm text-brand-text-primary block">

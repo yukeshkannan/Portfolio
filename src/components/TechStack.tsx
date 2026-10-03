@@ -349,11 +349,11 @@ export default function TechStack() {
   };
 
   return (
-    <section id="tech-stack" className="py-24 px-6 bg-brand-bg relative scroll-mt-20 overflow-hidden">
+    <section id="tech-stack" className="py-16 sm:py-24 px-4 sm:px-6 bg-brand-bg relative scroll-mt-20 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="mb-16 text-left">
-          <h2 className="font-display font-semibold text-3xl md:text-4xl text-brand-text-primary mb-4 tracking-tight">
+        <div className="mb-10 sm:mb-16 text-left">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-brand-text-primary mb-3 sm:mb-4 tracking-tight">
             Technical ecosystem
           </h2>
           <div className="w-12 h-1 bg-brand-accent rounded" />
@@ -365,10 +365,10 @@ export default function TechStack() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center overflow-visible"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center overflow-visible"
         >
           {/* Left Column: Categorized lists */}
-          <div className="lg:col-span-5 flex flex-col gap-8 order-2 lg:order-1">
+          <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-8 order-2 lg:order-1">
             {techGroups.map((group, index) => (
               <motion.div 
                 key={group.title} 
@@ -379,28 +379,28 @@ export default function TechStack() {
                   opacity: activeLayer === null ? 1.0 : activeLayer === index ? 1.0 : 0.35,
                   transition: "opacity 0.3s ease",
                 }}
-                className="flex flex-col gap-4"
+                className="flex flex-col gap-3 sm:gap-4"
               >
                 {/* Group Title in Monospace */}
-                <h3 className="font-mono text-xs uppercase tracking-widest text-brand-accent/90 border-b border-brand-border/30 pb-2 flex items-center gap-2 max-w-max">
+                <h3 className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brand-accent/90 border-b border-brand-border/30 pb-2 flex items-center gap-2 max-w-max">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-accent inline-block" />
                   {group.title}
                 </h3>
                 
                 {/* Tech badges list */}
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2 sm:gap-2.5">
                   {group.items.map((item) => (
                     <div 
                       key={item.name}
                       style={{
                         boxShadow: `0 0 10px ${item.glowColor}10`
                       }}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/40 bg-brand-card/40 text-brand-text-muted hover:text-white hover:border-brand-border transition-all duration-300 cursor-pointer"
+                      className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-brand-border/40 bg-brand-card/40 text-brand-text-muted hover:text-white hover:border-brand-border transition-all duration-300 cursor-pointer"
                     >
                       <span className="w-3.5 h-3.5 flex items-center justify-center scale-90">
                         {item.icon}
                       </span>
-                      <span className="text-xs font-medium tracking-wide">
+                      <span className="text-[11px] sm:text-xs font-medium tracking-wide">
                         {item.name}
                       </span>
                     </div>
@@ -413,9 +413,12 @@ export default function TechStack() {
           {/* Right Column: 3D Isometric Architecture Stack */}
           <motion.div
             variants={sphereVariants}
-            className="lg:col-span-7 flex justify-center items-center overflow-visible order-1 lg:order-2 min-h-[380px] sm:min-h-[480px] lg:min-h-[540px]"
+            className="lg:col-span-7 flex flex-col justify-center items-center overflow-visible order-1 lg:order-2 min-h-[340px] sm:min-h-[440px] lg:min-h-[540px] w-full"
           >
             <TechStack3D techGroups={techGroups} activeLayer={activeLayer} setActiveLayer={setActiveLayer} />
+            <div className="lg:hidden text-center mt-2 font-mono text-[10px] text-zinc-500 tracking-wider flex items-center justify-center gap-1.5 select-none">
+              <span className="text-[#4FD1C5]">↔</span> Drag to rotate cylinder
+            </div>
           </motion.div>
         </motion.div>
       </div>

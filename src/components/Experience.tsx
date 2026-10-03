@@ -8,15 +8,15 @@ export default function Experience() {
   const experiences = PORTFOLIO_CONFIG.experience;
 
   return (
-    <section id="experience" className="py-24 px-6 md:px-12 bg-brand-bg relative scroll-mt-20">
+    <section id="experience" className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 bg-brand-bg relative scroll-mt-20">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-white/[0.08] mb-8 gap-4 text-left">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 sm:pb-6 border-b border-white/[0.08] mb-6 sm:mb-8 gap-3 sm:gap-4 text-left">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4FD1C5] font-semibold block mb-1.5">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4FD1C5] font-semibold block mb-1">
               Career
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight">
               Experience
             </h2>
           </div>
@@ -26,7 +26,7 @@ export default function Experience() {
         </div>
 
         {/* Minimal & Punchy Experience Cards */}
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {experiences.map((exp, index) => {
             const isCurrent = exp.isCurrent;
 
@@ -37,7 +37,7 @@ export default function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.35, delay: index * 0.1 }}
-                className="group relative rounded-2xl bg-[#0c0c11] border border-white/[0.08] hover:border-white/[0.2] p-6 sm:p-8 transition-all duration-300 hover:-translate-y-0.5 text-left"
+                className="group relative rounded-2xl bg-[#0c0c11] border border-white/[0.08] hover:border-white/[0.2] p-5 sm:p-8 transition-all duration-300 hover:-translate-y-0.5 text-left"
               >
                 {/* Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.06]">
