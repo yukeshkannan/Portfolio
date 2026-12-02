@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useMemo } from "react";
 
 interface TechItem {
   name: string;
@@ -23,75 +23,25 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
   const containerRef = useRef<HTMLDivElement>(null);
   
   // References for the 4 separate rows (one for each category)
-  const itemRefsRow1 = useRef<(HTMLDivElement | null)[]>([]); // Frontend
-  const itemRefsRow2 = useRef<(HTMLDivElement | null)[]>([]); // Backend
-  const itemRefsRow3 = useRef<(HTMLDivElement | null)[]>([]); // Architectures
-  const itemRefsRow4 = useRef<(HTMLDivElement | null)[]>([]); // Cloud
+  const itemRefsRow1 = useRef<(HTMLDivElement | null)[]>([]); // Backend & Systems
+  const itemRefsRow2 = useRef<(HTMLDivElement | null)[]>([]); // Databases & Caching
+  const itemRefsRow3 = useRef<(HTMLDivElement | null)[]>([]); // Cloud & DevOps
+  const itemRefsRow4 = useRef<(HTMLDivElement | null)[]>([]); // Full Stack & Frontend
 
-  // Split all 48 skills into 4 balanced rows of exactly 12 items each
-  const allSkills = React.useMemo(() => {
-    return techGroups.flatMap((group) => group.items);
-  }, [techGroups]);
-
-  const frontendItems = React.useMemo(() => {
-    return allSkills.filter(item => 
-      [
-        "javascript", "typescript", "react", "next.js", "vite", "redux", 
-        "tailwind css", "shadcn ui", "bootstrap", "framer motion", "three.js", "react three fiber"
-      ].includes(item.name.toLowerCase())
-    );
-  }, [allSkills]);
-
-  const backendItems = React.useMemo(() => {
-    return allSkills.filter(item => 
-      [
-        "node.js", "express", "mongodb", "mongoose", "mysql", "redis", 
-        "rest apis", "graphql", "jwt", "oauth 2.0", "nginx", "system design"
-      ].includes(item.name.toLowerCase())
-    );
-  }, [allSkills]);
-
-  const cloudItems = React.useMemo(() => {
-    return allSkills.filter(item => 
-      [
-        "docker", "aws ec2", "aws lambda", "aws ecs", "aws s3", 
-        "rds & aurora", "dynamodb", "vpc", "aws cloudfront", "route53", 
-        "aws api gateway", "auto scaling"
-      ].includes(item.name.toLowerCase())
-    );
-  }, [allSkills]);
-
-  const architectureItems = React.useMemo(() => {
-    const frontendNames = [
-      "javascript", "typescript", "react", "next.js", "vite", "redux", 
-      "tailwind css", "shadcn ui", "bootstrap", "framer motion", "three.js", "react three fiber"
-    ];
-    const backendNames = [
-      "node.js", "express", "mongodb", "mongoose", "mysql", "redis", 
-      "rest apis", "graphql", "jwt", "oauth 2.0", "nginx", "system design"
-    ];
-    const cloudNames = [
-      "docker", "aws ec2", "aws lambda", "aws ecs", "aws s3", 
-      "rds & aurora", "dynamodb", "vpc", "aws cloudfront", "route53", 
-      "aws api gateway", "auto scaling"
-    ];
-    
-    return allSkills.filter(item => 
-      !frontendNames.includes(item.name.toLowerCase()) &&
-      !backendNames.includes(item.name.toLowerCase()) &&
-      !cloudNames.includes(item.name.toLowerCase())
-    );
-  }, [allSkills]);
+  const row1Items = useMemo(() => techGroups[0]?.items || [], [techGroups]);
+  const row2Items = useMemo(() => techGroups[1]?.items || [], [techGroups]);
+  const row3Items = useMemo(() => techGroups[2]?.items || [], [techGroups]);
+  const row4Items = useMemo(() => techGroups[3]?.items || [], [techGroups]);
 
   // Dragging states
   const isDragging = useRef(false);
   const lastX = useRef(0);
 
   // Rotation angles (in degrees) and auto-rotation velocities for the 4 rows
-  const angleRow1 = useRef(0);   // Frontend
-  const angleRow2 = useRef(90);  // Backend
-  const angleRow3 = useRef(180); // Architectures
-  const angleRow4 = useRef(270); // Cloud
+  const angleRow1 = useRef(0);   // Backend
+  const angleRow2 = useRef(90);  // Databases
+  const angleRow3 = useRef(180); // Cloud
+  const angleRow4 = useRef(270); // Frontend
   
   const velocity = useRef(0.28); // Auto-rotation base speed
   const isHovered = useRef(false);
@@ -168,20 +118,27 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
 
       if (!isDragging.current) {
         // Alternating directions for the 4 rows
-        angleRow1.current += velocity.current;       // Row 1 (Frontend) - Clockwise
-        angleRow2.current -= velocity.current * 0.9; // Row 2 (Backend) - Counter-Clockwise
-        angleRow3.current += velocity.current * 1.1; // Row 3 (Architecture) - Clockwise
-        angleRow4.current -= velocity.current * 0.8; // Row 4 (Cloud) - Counter-Clockwise
+        angleRow1.current += velocity.current;       // Row 1 - Clockwise
+        angleRow2.current -= velocity.current * 0.9; // Row 2 - Counter-Clockwise
+        angleRow3.current += velocity.current * 1.1; // Row 3 - Clockwise
+        angleRow4.current -= velocity.current * 0.8; // Row 4 - Counter-Clockwise
       }
 
-      // 1. Update Row 1 (Frontend, y = -105px)
-      const N1 = frontendItems.length;
-      if (N1 > 0) {
-        const step = 360 / N1;
-        frontendItems.forEach((_, idx) => {
-          const el = itemRefsRow1.current[idx];
+      // Helper to update elements in a cylindrical orbit
+      const updateRow = (
+        items: TechItem[],
+        refs: React.MutableRefObject<(HTMLDivElement | null)[]>,
+        angle: number,
+        yOffset: number
+      ) => {
+        const count = items.length;
+        if (count === 0) return;
+        const step = 360 / count;
+
+        items.forEach((_, idx) => {
+          const el = refs.current[idx];
           if (!el) return;
-          const currentAngle = (idx * step + angleRow1.current) % 360;
+          const currentAngle = (idx * step + angle) % 360;
           const rad = (currentAngle * Math.PI) / 180;
           const x = Math.sin(rad) * radius;
           const z = Math.cos(rad) * radius;
@@ -191,91 +148,24 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
           const blurAmt = (1 - (normZ + 1) / 2) * 3.5;
           const zIndex = Math.round((normZ + 1) * 100);
 
-          el.style.transform = `translate3d(${x}px, -105px, ${z}px) scale(${scale})`;
+          el.style.transform = `translate3d(${x}px, ${yOffset}px, ${z}px) scale(${scale})`;
           el.style.opacity = `${opacity}`;
           el.style.zIndex = `${zIndex}`;
           el.style.filter = `blur(${blurAmt}px)`;
         });
-      }
+      };
 
-      // 2. Update Row 2 (Backend, y = -35px)
-      const N2 = backendItems.length;
-      if (N2 > 0) {
-        const step = 360 / N2;
-        backendItems.forEach((_, idx) => {
-          const el = itemRefsRow2.current[idx];
-          if (!el) return;
-          const currentAngle = (idx * step + angleRow2.current) % 360;
-          const rad = (currentAngle * Math.PI) / 180;
-          const x = Math.sin(rad) * radius;
-          const z = Math.cos(rad) * radius;
-          const normZ = Math.cos(rad);
-          const scale = 0.72 + (normZ + 1) * 0.2;
-          const opacity = 0.12 + (normZ + 1) * 0.44;
-          const blurAmt = (1 - (normZ + 1) / 2) * 3.5;
-          const zIndex = Math.round((normZ + 1) * 100);
-
-          el.style.transform = `translate3d(${x}px, -35px, ${z}px) scale(${scale})`;
-          el.style.opacity = `${opacity}`;
-          el.style.zIndex = `${zIndex}`;
-          el.style.filter = `blur(${blurAmt}px)`;
-        });
-      }
-
-      // 3. Update Row 3 (Architecture, y = 35px)
-      const N3 = architectureItems.length;
-      if (N3 > 0) {
-        const step = 360 / N3;
-        architectureItems.forEach((_, idx) => {
-          const el = itemRefsRow3.current[idx];
-          if (!el) return;
-          const currentAngle = (idx * step + angleRow3.current) % 360;
-          const rad = (currentAngle * Math.PI) / 180;
-          const x = Math.sin(rad) * radius;
-          const z = Math.cos(rad) * radius;
-          const normZ = Math.cos(rad);
-          const scale = 0.72 + (normZ + 1) * 0.2;
-          const opacity = 0.12 + (normZ + 1) * 0.44;
-          const blurAmt = (1 - (normZ + 1) / 2) * 3.5;
-          const zIndex = Math.round((normZ + 1) * 100);
-
-          el.style.transform = `translate3d(${x}px, 35px, ${z}px) scale(${scale})`;
-          el.style.opacity = `${opacity}`;
-          el.style.zIndex = `${zIndex}`;
-          el.style.filter = `blur(${blurAmt}px)`;
-        });
-      }
-
-      // 4. Update Row 4 (Cloud, y = 105px)
-      const N4 = cloudItems.length;
-      if (N4 > 0) {
-        const step = 360 / N4;
-        cloudItems.forEach((_, idx) => {
-          const el = itemRefsRow4.current[idx];
-          if (!el) return;
-          const currentAngle = (idx * step + angleRow4.current) % 360;
-          const rad = (currentAngle * Math.PI) / 180;
-          const x = Math.sin(rad) * radius;
-          const z = Math.cos(rad) * radius;
-          const normZ = Math.cos(rad);
-          const scale = 0.72 + (normZ + 1) * 0.2;
-          const opacity = 0.12 + (normZ + 1) * 0.44;
-          const blurAmt = (1 - (normZ + 1) / 2) * 3.5;
-          const zIndex = Math.round((normZ + 1) * 100);
-
-          el.style.transform = `translate3d(${x}px, 105px, ${z}px) scale(${scale})`;
-          el.style.opacity = `${opacity}`;
-          el.style.zIndex = `${zIndex}`;
-          el.style.filter = `blur(${blurAmt}px)`;
-        });
-      }
+      updateRow(row1Items, itemRefsRow1, angleRow1.current, -105);
+      updateRow(row2Items, itemRefsRow2, angleRow2.current, -35);
+      updateRow(row3Items, itemRefsRow3, angleRow3.current, 35);
+      updateRow(row4Items, itemRefsRow4, angleRow4.current, 105);
 
       frameId = requestAnimationFrame(tick);
     };
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [frontendItems, backendItems, architectureItems, cloudItems, radius]);
+  }, [row1Items, row2Items, row3Items, row4Items, radius]);
 
   // Pointer drag events for user interactive spin
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -291,7 +181,6 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
     lastX.current = e.clientX;
 
     const sensitivity = 0.15;
-    // Rotate rows in alternating directions on mouse drag
     angleRow1.current += deltaX * sensitivity;
     angleRow2.current -= deltaX * sensitivity * 0.9;
     angleRow3.current += deltaX * sensitivity * 1.1;
@@ -329,14 +218,13 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
       style={{ perspective: "1000px" }}
       className="relative w-full h-[340px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-hidden"
     >
-      {/* 1. Dynamic Vertical Projector Scan Glow */}
+      {/* Dynamic Vertical Projector Scan Glow */}
       <div 
         className="absolute w-72 h-[340px] rounded-full blur-[100px] pointer-events-none opacity-[0.06] z-0 transition-colors duration-500"
         style={{
-          background: "linear-gradient(to bottom, #3B82F6 0%, #F59E0B 35%, #10B981 70%, #8B5CF6 100%)",
+          background: "linear-gradient(to bottom, #10B981 0%, #3B82F6 35%, #8B5CF6 70%, #F59E0B 100%)",
         }}
       />
-
 
       {/* 3D Preserving Container tilted slightly on X axis & reactive to cursor */}
       <div
@@ -347,9 +235,9 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
         }}
         className="relative w-full h-full flex items-center justify-center overflow-visible"
       >
-        {/* ROW 1: FRONTEND CYLINDER (y = -105px) */}
-        {frontendItems.map((item, index) => {
-          const activeGlow = getRgbaGlow(item.glowColor || "#8B5CF6", 0.25);
+        {/* ROW 1: BACKEND & DISTRIBUTED SYSTEMS (y = -105px) */}
+        {row1Items.map((item, index) => {
+          const activeGlow = getRgbaGlow(item.glowColor || "#10B981", 0.25);
           const isRowDimmed = activeLayer !== null && activeLayer !== 0;
           return (
             <div
@@ -358,47 +246,6 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
                 itemRefsRow1.current[index] = el;
               }}
               onMouseEnter={() => setActiveLayer(0)}
-              onMouseLeave={() => setActiveLayer(null)}
-              style={{
-                position: "absolute",
-                transformStyle: "preserve-3d",
-                opacity: isRowDimmed ? 0.3 : 1,
-                ["--glow-color" as string]: activeGlow,
-                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
-              } as React.CSSProperties}
-              className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-brand-accent hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
-            >
-              <span 
-                style={{
-                  filter: `drop-shadow(0 0 4px ${getRgbaGlow(item.glowColor || "#8B5CF6", 0.4)})`
-                }}
-                className="w-3.5 h-3.5 flex items-center justify-center scale-90 group-hover/badge:scale-100 transition-transform duration-200"
-              >
-                {item.icon}
-              </span>
-              <div className="flex flex-col items-start text-left select-none">
-                <span className="font-mono text-[9px] font-bold tracking-wider uppercase leading-none">
-                  {item.name}
-                </span>
-                <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#8B5CF6] transition-colors duration-200 mt-0.5 leading-none">
-                  FE // DEV
-                </span>
-              </div>
-            </div>
-          );
-        })}
-
-        {/* ROW 2: BACKEND CYLINDER (y = -35px) */}
-        {backendItems.map((item, index) => {
-          const activeGlow = getRgbaGlow(item.glowColor || "#10B981", 0.25);
-          const isRowDimmed = activeLayer !== null && activeLayer !== 1;
-          return (
-            <div
-              key={`row2-${item.name}`}
-              ref={(el) => {
-                itemRefsRow2.current[index] = el;
-              }}
-              onMouseEnter={() => setActiveLayer(1)}
               onMouseLeave={() => setActiveLayer(null)}
               style={{
                 position: "absolute",
@@ -422,15 +269,56 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
                   {item.name}
                 </span>
                 <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#10B981] transition-colors duration-200 mt-0.5 leading-none">
-                  BE // SYS
+                  BACKEND
                 </span>
               </div>
             </div>
           );
         })}
 
-        {/* ROW 3: ARCHITECTURE CYLINDER (y = 35px) */}
-        {architectureItems.map((item, index) => {
+        {/* ROW 2: DATABASES & CACHING (y = -35px) */}
+        {row2Items.map((item, index) => {
+          const activeGlow = getRgbaGlow(item.glowColor || "#3B82F6", 0.25);
+          const isRowDimmed = activeLayer !== null && activeLayer !== 1;
+          return (
+            <div
+              key={`row2-${item.name}`}
+              ref={(el) => {
+                itemRefsRow2.current[index] = el;
+              }}
+              onMouseEnter={() => setActiveLayer(1)}
+              onMouseLeave={() => setActiveLayer(null)}
+              style={{
+                position: "absolute",
+                transformStyle: "preserve-3d",
+                opacity: isRowDimmed ? 0.3 : 1,
+                ["--glow-color" as string]: activeGlow,
+                transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
+              } as React.CSSProperties}
+              className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#3B82F6] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
+            >
+              <span 
+                style={{
+                  filter: `drop-shadow(0 0 4px ${getRgbaGlow(item.glowColor || "#3B82F6", 0.4)})`
+                }}
+                className="w-3.5 h-3.5 flex items-center justify-center scale-90 group-hover/badge:scale-100 transition-transform duration-200"
+              >
+                {item.icon}
+              </span>
+              <div className="flex flex-col items-start text-left select-none">
+                <span className="font-mono text-[9px] font-bold tracking-wider uppercase leading-none">
+                  {item.name}
+                </span>
+                <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#3B82F6] transition-colors duration-200 mt-0.5 leading-none">
+                  DATABASE
+                </span>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* ROW 3: CLOUD & DEVOPS (y = 35px) */}
+        {row3Items.map((item, index) => {
           const activeGlow = getRgbaGlow(item.glowColor || "#F59E0B", 0.25);
           const isRowDimmed = activeLayer !== null && activeLayer !== 2;
           return (
@@ -463,16 +351,16 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
                   {item.name}
                 </span>
                 <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#F59E0B] transition-colors duration-200 mt-0.5 leading-none">
-                  ARCH // DG
+                  CLOUD
                 </span>
               </div>
             </div>
           );
         })}
 
-        {/* ROW 4: CLOUD CYLINDER (y = 105px) */}
-        {cloudItems.map((item, index) => {
-          const activeGlow = getRgbaGlow(item.glowColor || "#3B82F6", 0.25);
+        {/* ROW 4: FULL STACK & FRONTEND (y = 105px) */}
+        {row4Items.map((item, index) => {
+          const activeGlow = getRgbaGlow(item.glowColor || "#8B5CF6", 0.25);
           const isRowDimmed = activeLayer !== null && activeLayer !== 3;
           return (
             <div
@@ -489,11 +377,11 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
                 ["--glow-color" as string]: activeGlow,
                 transition: "opacity 0.3s, box-shadow 0.3s, border-color 0.3s, background-color 0.3s",
               } as React.CSSProperties}
-              className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#3B82F6] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
+              className="group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border border-brand-border/80 bg-[#08080c]/95 cursor-pointer hover:border-[#8B5CF6] hover:bg-brand-card shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_var(--glow-color)] text-brand-text-primary hover:text-white shrink-0 whitespace-nowrap"
             >
               <span 
                 style={{
-                  filter: `drop-shadow(0 0 4px ${getRgbaGlow(item.glowColor || "#3B82F6", 0.4)})`
+                  filter: `drop-shadow(0 0 4px ${getRgbaGlow(item.glowColor || "#8B5CF6", 0.4)})`
                 }}
                 className="w-3.5 h-3.5 flex items-center justify-center scale-90 group-hover/badge:scale-100 transition-transform duration-200"
               >
@@ -503,8 +391,8 @@ export default function TechStack3D({ techGroups, activeLayer, setActiveLayer }:
                 <span className="font-mono text-[9px] font-bold tracking-wider uppercase leading-none">
                   {item.name}
                 </span>
-                <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#3B82F6] transition-colors duration-200 mt-0.5 leading-none">
-                  OPS // CLOUD
+                <span className="font-mono text-[5.5px] tracking-widest text-[#475569] group-hover/badge:text-[#8B5CF6] transition-colors duration-200 mt-0.5 leading-none">
+                  FRONTEND
                 </span>
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mail,
@@ -16,7 +17,6 @@ import {
   Briefcase,
   Plus,
   ChevronLeft,
-  Sparkles,
   Video,
 } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
@@ -31,9 +31,9 @@ type Step = "name" | "email" | "message" | "confirm" | "success";
 type PhoneViewState = "home" | "chat" | "incoming-call" | "call-active";
 
 const QUICK_PROMPTS = [
-  "Hi Yukesh! 👋",
-  "Discuss a project 🚀",
-  "Full-time opportunity 💼",
+  "Hi Yukesh",
+  "Project inquiry",
+  "Full-time role",
 ];
 
 export default function Contact() {
@@ -65,6 +65,7 @@ export default function Contact() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const msgCounterRef = useRef(0);
 
   // 3D Tilt calculation
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -147,7 +148,7 @@ export default function Contact() {
 
     setUserInput("");
 
-    const userMsgId = `user-${Date.now()}`;
+    const userMsgId = `user-${++msgCounterRef.current}`;
     setMessages((prev) => [
       ...prev,
       {
@@ -253,10 +254,6 @@ export default function Contact() {
           
           {/* Left Column (5 cols): Clean Editorial Contact Details */}
           <div className="lg:col-span-5 flex flex-col items-start text-left">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#4FD1C5] font-semibold mb-2 sm:mb-3">
-              05 // CONTACT
-            </span>
-
             <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight uppercase leading-[1.08] mb-3 sm:mb-4">
               Let&apos;s build something solid.
             </h2>
@@ -323,11 +320,10 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Hint to use the iPhone 17 console */}
-            <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-              <Sparkles size={14} className="text-[#4FD1C5] shrink-0" />
-              <span>Tap apps on the iPhone 17 to explore & interact</span>
-            </div>
+            {/* Hint to use the interactive phone console */}
+            <p className="font-mono text-xs text-zinc-500">
+              Use the interactive phone preview to drop a quick message.
+            </p>
           </div>
 
           {/* Right Column (7 cols): Apple-style iPhone 17 Pro Reveal Stage */}
@@ -500,7 +496,7 @@ export default function Contact() {
                         </a>
 
                         {/* App 4: Projects (Safari style) */}
-                        <a
+                        <Link
                           href="/#projects"
                           className="flex flex-col items-center gap-1 cursor-pointer active:scale-90 transition-transform"
                         >
@@ -510,10 +506,10 @@ export default function Contact() {
                           <span className="text-[9.5px] font-sans text-white/90 font-medium">
                             Projects
                           </span>
-                        </a>
+                        </Link>
 
                         {/* App 5: Experience */}
-                        <a
+                        <Link
                           href="/#experience"
                           className="flex flex-col items-center gap-1 cursor-pointer active:scale-90 transition-transform"
                         >
@@ -523,7 +519,7 @@ export default function Contact() {
                           <span className="text-[9.5px] font-sans text-white/90 font-medium">
                             Career
                           </span>
-                        </a>
+                        </Link>
 
                         {/* App 6: Resume / Notes */}
                         <a

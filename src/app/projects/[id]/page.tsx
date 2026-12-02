@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PROJECTS_DATA } from "@/data/projects";
-import { ArrowLeft, Monitor, Smartphone, ExternalLink, Github, RotateCw, Wifi, Battery, Signal } from "lucide-react";
+import { ArrowLeft, Monitor, Smartphone, ExternalLink, Github, RotateCw, Wifi, Battery, Signal, Zap, Layers, Server, CheckCircle2, Cpu } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -15,11 +16,11 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   const [isBooting, setIsBooting] = useState(true);
   const [isLightMode, setIsLightMode] = useState(false);
 
-  // Trigger boot sequence on mount and viewMode toggle
+  // Short transition on mount and viewMode toggle
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsBooting(false);
-    }, 2500);
+    }, 550);
     return () => clearTimeout(timer);
   }, [viewMode, iframeKey]);
 
@@ -152,39 +153,45 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
               {project.title}
             </h1>
             <p className={`text-sm md:text-base leading-relaxed font-light mt-3 transition-colors duration-500 ${isLightMode ? "text-neutral-600" : "text-brand-text-muted"}`}>
-              {project.description}
+              {project.tagline || project.description}
             </p>
           </div>
 
           {/* Clean Action Cluster: Small Circle buttons next to header */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-sm flex items-center justify-center ${
-                isLightMode 
-                  ? "border-neutral-300 bg-white/80 text-neutral-600 hover:text-neutral-950 hover:border-neutral-400 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-                  : "border-brand-border/60 bg-[#0c0c10]/80 text-brand-text-muted hover:text-white hover:border-brand-accent/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.12)]"
-              }`}
-              title="Launch Live Demo"
-            >
-              <ExternalLink size={16} />
-            </a>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-sm flex items-center justify-center ${
-                isLightMode 
-                  ? "border-neutral-300 bg-white/80 text-neutral-600 hover:text-neutral-950 hover:border-neutral-400 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-                  : "border-brand-border/60 bg-[#0c0c10]/80 text-brand-text-muted hover:text-white hover:border-brand-accent/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.12)]"
-              }`}
-              title="Source Repository"
-            >
-              <Github size={16} />
-            </a>
-          </div>
+          {(project.live || project.github) && (
+            <div className="flex items-center gap-2.5 shrink-0">
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-sm flex items-center justify-center ${
+                    isLightMode 
+                      ? "border-neutral-300 bg-white/80 text-neutral-600 hover:text-neutral-950 hover:border-neutral-400 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+                      : "border-brand-border/60 bg-[#0c0c10]/80 text-brand-text-muted hover:text-white hover:border-brand-accent/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.12)]"
+                  }`}
+                  title="Launch Live Demo"
+                >
+                  <ExternalLink size={16} />
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-11 h-11 rounded-full border transition-all duration-300 shadow-sm flex items-center justify-center ${
+                    isLightMode 
+                      ? "border-neutral-300 bg-white/80 text-neutral-600 hover:text-neutral-950 hover:border-neutral-400 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
+                      : "border-brand-border/60 bg-[#0c0c10]/80 text-brand-text-muted hover:text-white hover:border-brand-accent/40 hover:shadow-[0_0_15px_rgba(139,92,246,0.12)]"
+                  }`}
+                  title="Source Repository"
+                >
+                  <Github size={16} />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Minimal Horizontal Metadata Bar */}
@@ -327,8 +334,12 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
 
                       {/* Center: Address Bar */}
                       <div className="flex items-center gap-2 max-w-[60%] w-[380px] py-1 px-3.5 rounded-lg bg-[#000000] border border-brand-border/80 text-[10px] text-brand-text-muted truncate select-none font-mono">
-                        <span style={{ color: project.themeColor }} className="font-bold text-[9px] transition-colors duration-500">HTTPS</span>
-                        <span className="truncate">{project.live.replace("https://", "")}</span>
+                        <span style={{ color: project.themeColor }} className="font-bold text-[9px] transition-colors duration-500">
+                          {project.live ? "HTTPS" : "PREVIEW"}
+                        </span>
+                        <span className="truncate">
+                          {project.live ? project.live.replace("https://", "") : `${project.id}.internal`}
+                        </span>
                       </div>
 
                       {/* Right: Reload Actions */}
@@ -353,8 +364,12 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                   className="px-3 pb-2.5 pt-1.5 border-b border-brand-border/80 bg-[#0c0c10] flex items-center justify-between shrink-0 z-20 relative"
                 >
                   <div className="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-[#000000] border border-brand-border/80 text-[9px] text-brand-text-muted w-full font-mono select-none">
-                    <span style={{ color: project.themeColor }} className="font-bold text-[8px] tracking-wider transition-colors duration-500">HTTPS</span>
-                    <span className="truncate max-w-[130px]">{project.live.replace("https://", "")}</span>
+                    <span style={{ color: project.themeColor }} className="font-bold text-[8px] tracking-wider transition-colors duration-500">
+                      {project.live ? "HTTPS" : "PREVIEW"}
+                    </span>
+                    <span className="truncate max-w-[130px]">
+                      {project.live ? project.live.replace("https://", "") : `${project.id}.internal`}
+                    </span>
                   </div>
                   <button
                     onClick={handleRefresh}
@@ -371,40 +386,51 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                 {/* Shiny Glass Sweep Light Reflection Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent translate-x-[-150%] animate-sweep pointer-events-none z-20" />
 
-                {/* Immersion Turn-on/Boot Loading Screen (fades out after 750ms boot timer) */}
+                {/* Clean Preview Loading Spinner */}
                 <AnimatePresence>
                   {isBooting && (
                     <motion.div
                       initial={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="absolute inset-0 bg-black z-30 flex flex-col items-center justify-center select-none pointer-events-none"
+                      transition={{ duration: 0.25, ease: "easeInOut" }}
+                      className="absolute inset-0 bg-[#09090c] z-30 flex flex-col items-center justify-center gap-3 select-none pointer-events-none"
                     >
-                      {/* Premium Apple Logo Vector */}
-                      <svg viewBox="0 0 16 16" className="w-10 h-10 fill-white opacity-[0.92] transition-opacity duration-300">
-                        <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/>
-                      </svg>
-
-                      {/* Apple styled loading progress bar */}
-                      <div className="w-24 h-1 bg-[#222] rounded-full overflow-hidden mt-8">
-                        <motion.div
-                          initial={{ width: "0%" }}
-                          animate={{ width: "100%" }}
-                          transition={{ duration: 2.3, ease: "easeInOut" }}
-                          className="h-full bg-white rounded-full"
-                        />
-                      </div>
+                      <div
+                        style={{ borderTopColor: project.themeColor }}
+                        className="w-8 h-8 rounded-full border-2 border-white/15 animate-spin"
+                      />
+                      <span className="font-mono text-[11px] text-zinc-400 tracking-wide">
+                        Loading preview...
+                      </span>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <iframe
-                  key={iframeKey}
-                  src={project.live}
-                  title={`${project.title} live demo`}
-                  className="w-full h-full border-none"
-                  sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                />
+                {project.live ? (
+                  <iframe
+                    key={iframeKey}
+                    src={project.live}
+                    title={`${project.title} live demo`}
+                    onLoad={() => setIsBooting(false)}
+                    className="w-full h-full border-none"
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                  />
+                ) : project.image ? (
+                  <div className="relative w-full h-full bg-[#09090c]">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 768px) 100vw, 960px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#09090c] font-mono text-xs text-zinc-400">
+                    <span>{project.title}</span>
+                  </div>
+                )}
               </div>
 
               {/* iPhone bottom Home Indicator bar */}
@@ -442,13 +468,254 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                   {/* Laptop hinge connector block */}
                   <div className="absolute top-0 w-36 h-[2px] bg-neutral-950" />
                   {/* Thumb opening notch */}
-                  <div className="absolute top-0 w-16 h-1 bg-neutral-700 rounded-b-sm animate-pulse" />
+                  <div className="absolute top-0 w-16 h-1 bg-neutral-700 rounded-b-sm" />
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
         </div>
+
+        {/* Architecture Highlights & Microservices Section (when defined) */}
+        {(project.architectureHighlights || project.microservices) && (
+          <div
+            className={`mt-10 p-6 sm:p-8 rounded-3xl border text-left transition-colors duration-500 ${
+              isLightMode
+                ? "border-neutral-300 bg-white/70 shadow-md"
+                : "border-brand-border/60 bg-[#0c0c11]/80 shadow-[0_15px_35px_rgba(0,0,0,0.5)]"
+            }`}
+          >
+            <div className="flex items-center gap-2 mb-1.5">
+              <Layers size={15} style={{ color: project.themeColor }} />
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+                Architecture
+              </span>
+            </div>
+            <h3 className={`font-display font-bold text-xl sm:text-2xl tracking-tight mb-5 ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+              {project.microservices ? "Distributed Architecture & Microservices" : "Architecture & Engineering Highlights"}
+            </h3>
+
+            {project.architectureHighlights && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                {project.architectureHighlights.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
+                      isLightMode
+                        ? "bg-neutral-50/90 border-neutral-200"
+                        : "bg-white/[0.02] border-white/[0.07]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <Server size={14} style={{ color: project.themeColor }} />
+                      <h4 className={`font-display font-semibold text-sm ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p className={`text-xs leading-relaxed font-light ${isLightMode ? "text-neutral-600" : "text-zinc-400"}`}>
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {project.microservices && (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className={`font-mono text-[11px] uppercase tracking-wider font-semibold ${isLightMode ? "text-neutral-600" : "text-zinc-400"}`}>
+                    {project.microservicesTitle || `${project.microservices.length} Independent Domain Microservices`}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {project.microservices.map((svc) => (
+                    <div
+                      key={svc.name}
+                      className={`p-3 rounded-xl border flex flex-col gap-1 ${
+                        isLightMode
+                          ? "bg-white border-neutral-200"
+                          : "bg-black/40 border-white/[0.06]"
+                      }`}
+                    >
+                      <span
+                        className="font-mono text-[11px] font-bold"
+                        style={{ color: project.themeColor }}
+                      >
+                        {svc.name}
+                      </span>
+                      <span className={`text-[11px] leading-snug font-light ${isLightMode ? "text-neutral-600" : "text-zinc-400"}`}>
+                        {svc.responsibility}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Standout Features & Capabilities Section */}
+        {(project.standoutFeatures || project.features.length > 0) && (
+          <div
+            className={`mt-8 p-6 sm:p-8 rounded-3xl border text-left transition-colors duration-500 ${
+              isLightMode
+                ? "border-neutral-300 bg-white/70 shadow-md"
+                : "border-brand-border/60 bg-[#0c0c11]/80 shadow-[0_15px_35px_rgba(0,0,0,0.5)]"
+            }`}
+          >
+            <div className="flex items-center gap-2 mb-1.5">
+              <CheckCircle2 size={15} style={{ color: project.themeColor }} />
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+                Features
+              </span>
+            </div>
+            <h3 className={`font-display font-bold text-xl sm:text-2xl tracking-tight mb-5 ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+              Standout Features &amp; Modules
+            </h3>
+
+            {project.standoutFeatures ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {project.standoutFeatures.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-4 sm:p-5 rounded-2xl border ${
+                      isLightMode
+                        ? "bg-neutral-50/90 border-neutral-200"
+                        : "bg-white/[0.02] border-white/[0.06]"
+                    }`}
+                  >
+                    <h4 className={`font-display font-semibold text-sm sm:text-base mb-1.5 ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+                      {feat.title}
+                    </h4>
+                    <p className={`text-xs leading-relaxed font-light ${isLightMode ? "text-neutral-600" : "text-zinc-400"}`}>
+                      {feat.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {project.features.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-3.5 rounded-xl border flex items-start gap-2.5 ${
+                      isLightMode
+                        ? "bg-neutral-50/90 border-neutral-200 text-neutral-800"
+                        : "bg-white/[0.02] border-white/[0.06] text-zinc-300"
+                    }`}
+                  >
+                    <CheckCircle2 size={15} className="shrink-0 mt-0.5" style={{ color: project.themeColor }} />
+                    <span className="text-xs sm:text-sm leading-relaxed font-light">{feat}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Categorized Tech Stack Matrix (when defined) */}
+        {project.techGroups && (
+          <div
+            className={`mt-8 p-6 sm:p-8 rounded-3xl border text-left transition-colors duration-500 ${
+              isLightMode
+                ? "border-neutral-300 bg-white/70 shadow-md"
+                : "border-brand-border/60 bg-[#0c0c11]/80 shadow-[0_15px_35px_rgba(0,0,0,0.5)]"
+            }`}
+          >
+            <div className="flex items-center gap-2 mb-1.5">
+              <Cpu size={15} style={{ color: project.themeColor }} />
+              <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+                Tech Stack
+              </span>
+            </div>
+            <h3 className={`font-display font-bold text-xl sm:text-2xl tracking-tight mb-5 ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+              Technology Stack Breakdown
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {project.techGroups.map((group) => (
+                <div
+                  key={group.label}
+                  className={`p-4 rounded-2xl border ${
+                    isLightMode
+                      ? "bg-neutral-50/90 border-neutral-200"
+                      : "bg-white/[0.02] border-white/[0.06]"
+                  }`}
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#4FD1C5] block mb-2.5">
+                    {group.label}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className={`font-mono text-[10.5px] px-2 py-0.5 rounded-md border ${
+                          isLightMode
+                            ? "bg-white border-neutral-200 text-neutral-800"
+                            : "bg-black/50 border-white/[0.08] text-zinc-300"
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Key Technical Challenge Solved Section */}
+        <div
+          className={`mt-8 mb-14 p-6 sm:p-8 rounded-3xl border text-left transition-colors duration-500 relative overflow-hidden ${
+            isLightMode
+              ? "border-neutral-300 bg-white/70 shadow-md"
+              : "border-brand-border/60 bg-[#0c0c11]/80 shadow-[0_15px_35px_rgba(0,0,0,0.5)]"
+          }`}
+        >
+          {/* Ambient glowing radial backdrop */}
+          <div
+            style={{
+              background: `radial-gradient(circle at top right, ${project.themeColor}15 0%, transparent 60%)`,
+            }}
+            className="absolute inset-0 pointer-events-none"
+          />
+
+          <div className="relative z-10 flex flex-col gap-3">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">
+              Engineering Notes
+            </span>
+
+            <h3 className={`font-display font-bold text-xl sm:text-2xl tracking-tight ${isLightMode ? "text-neutral-900" : "text-white"}`}>
+              Key Technical Challenge Solved
+            </h3>
+
+            <div className={`p-4 sm:p-5 rounded-2xl border flex items-start gap-3.5 mt-1 ${
+              isLightMode
+                ? "bg-neutral-50/90 border-neutral-200"
+                : "bg-white/[0.02] border-white/[0.06]"
+            }`}>
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border mt-0.5"
+                style={{
+                  backgroundColor: `${project.themeColor}15`,
+                  borderColor: `${project.themeColor}40`,
+                }}
+              >
+                <Zap size={16} style={{ color: project.themeColor }} />
+              </div>
+              <div className="flex flex-col gap-1">
+                <p className={`font-mono text-xs sm:text-sm leading-relaxed font-semibold ${isLightMode ? "text-neutral-900" : "text-zinc-200"}`}>
+                  &ldquo;{project.keyChallenge || "How we eliminated concurrency race conditions in stock checkouts using Redis distributed mutex locks."}&rdquo;
+                </p>
+                <span className={`text-[11px] font-sans font-light leading-relaxed mt-1 block ${isLightMode ? "text-neutral-500" : "text-zinc-400"}`}>
+                  {project.impactSummary || "Engineered distributed lock primitives and synchronization patterns to guarantee transactional integrity and zero data corruption under high concurrent load."}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div> {/* Close max-w-6xl mx-auto relative z-10 */}
 
       {/* Floating Vertical Light/Dark Theme Toggle (Left Center, Only shown on desktop md:) */}

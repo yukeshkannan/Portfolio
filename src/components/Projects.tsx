@@ -6,8 +6,9 @@ import Link from "next/link";
 import { PROJECTS_DATA, ProjectItem } from "@/data/projects";
 import ProjectMockup from "@/components/ProjectMockup";
 
-function ProjectCard({ project, index }: { project: ProjectItem; index: number }) {
-  const isLarge = index % 4 === 0 || index % 4 === 3;
+function ProjectCard({ project, index, totalCount }: { project: ProjectItem; index: number; totalCount: number }) {
+  const isLoneLastLg = index === totalCount - 1 && totalCount % 2 === 1;
+  const isLarge = index % 4 === 0 || index % 4 === 3 || isLoneLastLg;
 
   return (
     <motion.div
@@ -16,7 +17,13 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.3 }}
-      className={`w-full group h-full ${isLarge ? "md:col-span-2" : "md:col-span-1"}`}
+      className={`w-full group h-full ${
+        isLoneLastLg
+          ? "md:col-span-2 lg:col-span-3"
+          : isLarge
+          ? "md:col-span-2"
+          : "md:col-span-1"
+      }`}
     >
       <Link
         href={`/projects/${project.id}`}
@@ -27,7 +34,12 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           
           {/* Image Container with overflow hidden to clip zoom */}
           <div className={`relative overflow-hidden shrink-0 ${isLarge ? "w-full md:w-[58%] aspect-[16/11] md:aspect-auto" : "w-full aspect-[16/11]"}`}>
-            <ProjectMockup projectId={project.id} themeColor={project.themeColor} />
+            <ProjectMockup
+              projectId={project.id}
+              themeColor={project.themeColor}
+              image={project.image}
+              title={project.title}
+            />
             {/* Subtle dark overlay on hover */}
             <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
           </div>
@@ -152,7 +164,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch w-full">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard key={project.id} project={project} index={index} totalCount={filteredProjects.length} />
             ))}
           </AnimatePresence>
         </div>

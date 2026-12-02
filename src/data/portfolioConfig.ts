@@ -6,25 +6,25 @@ export interface ExperienceEntry {
   period: string;
   isCurrent?: boolean;
   type: string;
-  summary: string;
+  highlights: string[];
   skills: string[];
 }
 
 export const PORTFOLIO_CONFIG = {
   name: "Yukesh",
   fullName: "Yukesh",
-  role: "MERN STACK DEVELOPER, CLOUD ARCHITECT & SYSTEM DESIGN",
-  email: "hello@yukesh.dev",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+  role: "Software Engineer | MERN, Cloud Infrastructure & System Design",
+  email: "yukeshgowthaman@gmail.com",
+  github: "https://github.com/yukeshkannan",
+  linkedin: "https://www.linkedin.com/in/yukeshgowthaman",
   socials: [
-    { name: "GitHub", href: "https://github.com" },
-    { name: "LinkedIn", href: "https://linkedin.com" },
-    { name: "Email", href: "mailto:hello@yukesh.dev" }
+    { name: "GitHub", href: "https://github.com/yukeshkannan" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/yukeshgowthaman" },
+    { name: "Email", href: "mailto:yukeshgowthaman@gmail.com" }
   ],
   metadata: {
-    title: "Yukesh | MERN Stack Developer & Cloud Architect",
-    description: "MERN Stack Developer & Cloud Architect specializing in high-performance web applications and scalable cloud-native architectures.",
+    title: "Yukesh | Software Engineer (MERN, Cloud & System Design)",
+    description: "Software Engineer specializing in MERN stack, scalable cloud infrastructure (AWS), and distributed system design.",
     url: "https://yukesh.dev",
     siteName: "Yukesh Portfolio"
   },
@@ -33,23 +33,30 @@ export const PORTFOLIO_CONFIG = {
       id: "wetouch",
       company: "We Touch Technologies",
       role: "Software Developer",
-      duration: "Nov 2025 – Present",
-      period: "2025 — PRESENT",
+      duration: "Nov 2024 – Present",
+      period: "2024 — PRESENT",
       isCurrent: true,
       type: "Full-Time",
-      summary: "Developing production full-stack web applications and dashboards using the MERN stack alongside core PHP architectures.",
-      skills: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PHP"]
+      highlights: [
+        "Built and shipped production web applications, REST APIs, and admin dashboards using Node.js, React, Next.js, and PHP.",
+        "Implemented Redis caching, query indexing, and role-based access control across MongoDB and MySQL backends.",
+        "Managed AWS deployments (EC2, S3, CloudFront) using Docker, Nginx, and GitHub Actions CI/CD."
+      ],
+      skills: ["Node.js", "TypeScript", "React", "Next.js", "MongoDB", "Redis", "AWS", "Docker"]
     },
     {
       id: "sdlc",
       company: "SDLC Learning Center",
       role: "Technical Trainer",
-      duration: "Mar 2025 – Oct 2025",
-      period: "2025",
+      duration: "Mar 2024 – Oct 2024",
+      period: "2024",
       isCurrent: false,
-      type: "Mentorship",
-      summary: "Mentored 40+ aspiring engineers through hands-on full-stack development, modern JavaScript, React workflows, and database design.",
-      skills: ["JavaScript", "React", "HTML5 / CSS3", "Database Design", "Mentorship"]
+      type: "Full-Time",
+      highlights: [
+        "Trained 40+ developers in MERN stack development, modern JavaScript, and relational/NoSQL database design.",
+        "Reviewed code, led debugging sessions, and guided cohorts through building and deploying full-stack projects."
+      ],
+      skills: ["JavaScript", "React", "Node.js", "MongoDB", "MySQL", "System Design"]
     }
   ] as ExperienceEntry[]
 };

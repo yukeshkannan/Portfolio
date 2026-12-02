@@ -36,8 +36,9 @@ export const metadata: Metadata = {
   description: PORTFOLIO_CONFIG.metadata.description,
   keywords: [
     "Yukesh",
+    "Software Engineer",
     "MERN Stack Developer",
-    "Cloud Architect",
+    "Cloud Infrastructure",
     "System Design",
     "Full Stack Engineer",
     "Next.js Developer",
