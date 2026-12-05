@@ -130,16 +130,15 @@ export default function Hero() {
             variants={itemVariants}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-[250px] sm:w-[300px] lg:w-[350px] aspect-[4/5] rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.1] bg-zinc-100 dark:bg-[#0c0e14] shadow-xl dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+            <div className="relative w-[260px] sm:w-[320px] lg:w-[380px] aspect-[4/5] rounded-2xl dark:rounded-none overflow-hidden border border-zinc-900/10 dark:border-0 bg-transparent shadow-[0_20px_50px_-15px_rgba(9,9,11,0.22)] dark:shadow-none">
               <Image
                 src="/yukesh-portrait.jpg"
                 alt={PORTFOLIO_CONFIG.fullName}
                 fill
                 loading="eager"
-                sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
-                className="object-cover object-top"
+                sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 380px"
+                className="object-cover object-top dark:[mask-image:radial-gradient(ellipse_78%_84%_at_50%_46%,black_52%,transparent_96%)]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 dark:from-[#06070a]/45 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>
