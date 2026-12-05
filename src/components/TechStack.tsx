@@ -137,6 +137,7 @@ export default function TechStack() {
             { name: "RabbitMQ", icon: <MessageSquare className="w-3.5 h-3.5 text-[#FF6600]" /> },
             { name: "OAuth 2.0", icon: <KeyRound className="w-3.5 h-3.5 text-[#F59E0B]" /> },
             { name: "JWT & RBAC", icon: <Shield className="w-3.5 h-3.5 text-[#10B981]" /> },
+            { name: "Rate Limiting", icon: <Shield className="w-3.5 h-3.5 text-[#38BDF8]" /> },
           ],
         },
       ],
@@ -249,7 +250,7 @@ export default function TechStack() {
         {
           label: "Architecture & Scalability Topics",
           items: [
-            { name: "System Design Basics" },
+            { name: "System Design Fundamentals" },
             { name: "Architecture" },
             { name: "Scaling" },
             { name: "Database Design" },
