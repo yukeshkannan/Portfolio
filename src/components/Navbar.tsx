@@ -5,13 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
-import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "/#home", id: "home" },
   { name: "Projects", href: "/#projects", id: "projects" },
   { name: "Experience", href: "/#experience", id: "experience" },
-  { name: "Tech Stack", href: "/#tech-stack", id: "tech-stack" },
+  { name: "Technical Skills", href: "/#tech-stack", id: "tech-stack" },
   { name: "Contact", href: "/#contact", id: "contact" },
 ];
 
@@ -153,19 +153,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Quick Resume Link */}
-          <div className="hidden md:flex items-center">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/[0.2] text-zinc-200 text-xs font-medium transition-colors"
-            >
-              <FileText size={13} />
-              <span>Resume</span>
-            </a>
-          </div>
-
           {/* Mobile Menu Toggle */}
           <div className="flex items-center md:hidden">
             <button
@@ -214,18 +201,8 @@ export default function Navbar() {
               })}
             </div>
 
-            <div className="pt-6 border-t border-white/[0.08] flex flex-col gap-3">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 px-4 rounded-xl bg-white text-black hover:bg-zinc-200 font-sans text-sm font-semibold text-center flex items-center justify-center gap-2 transition-colors"
-              >
-                <FileText size={16} />
-                <span>Download Resume</span>
-              </a>
-              <span className="font-mono text-xs text-zinc-500 text-center">
+            <div className="pt-6 border-t border-white/[0.08] text-center">
+              <span className="font-mono text-xs text-zinc-500">
                 {PORTFOLIO_CONFIG.email}
               </span>
             </div>
