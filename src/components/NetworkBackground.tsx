@@ -3,25 +3,17 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 
-interface Node {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  color: string;
-  glowColor: string;
-  isGateway: boolean;
-  pulsePhase: number;
+interface SignalBeam {
+  axis: "x" | "y";
+  trackPos: number;
+  head: number;
+  dir: 1 | -1;
+  length: number;
+  speed: number;
+  alpha: number;
 }
 
-interface Packet {
-  fromIndex: number;
-  toIndex: number;
-  progress: number;
-  speed: number;
-  color: string;
-}
+const GRID_SIZE = 64;
 
 export default function NetworkBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,300 +25,210 @@ export default function NetworkBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let animationFrameId = 0;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = window.devicePixelRatio || 1;
+    let isDark = document.documentElement.classList.contains("dark");
 
-    // Setup high-DPI resolution
+    const syncTheme = () => {
+      isDark = document.documentElement.classList.contains("dark");
+    };
+
     const handleResize = () => {
       if (!canvas) return;
-      const dpr = window.devicePixelRatio || 1;
+      dpr = window.devicePixelRatio || 1;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+
     handleResize();
     window.addEventListener("resize", handleResize);
+    window.addEventListener("theme-change", syncTheme);
 
-    // Engineering Blue & Slate palette
-    const nodeColors = [
-      { color: "#3B82F6", glow: "rgba(59, 130, 246, 0.4)" }, // Cobalt Blue
-      { color: "#38BDF8", glow: "rgba(56, 189, 248, 0.4)" }, // Sky Blue
-      { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.35)" }, // Soft Blue
-      { color: "#2563EB", glow: "rgba(37, 99, 235, 0.35)" }, // Deep Blue
-    ];
-
-    // Node population based on viewport size
     const isMobile = width < 768;
-    const nodeCount = isMobile ? 32 : 65;
-    const maxConnectionDistance = isMobile ? 110 : 160;
-    const mouseConnectionDistance = 180;
+    const maxBeams = isMobile ? 3 : 6;
+    const beams: SignalBeam[] = [];
 
-    // Generate distributed nodes
-    const nodes: Node[] = [];
-    for (let i = 0; i < nodeCount; i++) {
-      const palette = nodeColors[Math.floor(Math.random() * nodeColors.length)];
-      const isGateway = Math.random() > 0.85; // Gateway nodes simulate load balancers with double rings
+    const spawnBeam = (): SignalBeam => {
+      const axis: "x" | "y" = Math.random() > 0.45 ? "x" : "y";
+      const dir: 1 | -1 = Math.random() > 0.5 ? 1 : -1;
+      const length = 90 + Math.random() * 80;
+      const speed = (1.35 + Math.random() * 0.9) * (isMobile ? 0.85 : 1);
 
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.6),
-        vy: (Math.random() - 0.5) * (isMobile ? 0.35 : 0.6),
-        radius: isGateway ? 3.5 : Math.random() * 1.5 + 1.8,
-        color: palette.color,
-        glowColor: palette.glow,
-        isGateway,
-        pulsePhase: Math.random() * Math.PI * 2,
-      });
+      if (axis === "x") {
+        const rows = Math.max(2, Math.floor(height / GRID_SIZE));
+        const trackIndex = 1 + Math.floor(Math.random() * Math.max(1, rows - 1));
+        return {
+          axis,
+          trackPos: trackIndex * GRID_SIZE,
+          head: dir === 1 ? -20 : width + 20,
+          dir,
+          length,
+          speed,
+          alpha: 0.65 + Math.random() * 0.3,
+        };
+      }
+
+      const cols = Math.max(2, Math.floor(width / GRID_SIZE));
+      const trackIndex = 1 + Math.floor(Math.random() * Math.max(1, cols - 1));
+      return {
+        axis,
+        trackPos: trackIndex * GRID_SIZE,
+        head: dir === 1 ? -20 : height + 20,
+        dir,
+        length,
+        speed,
+        alpha: 0.65 + Math.random() * 0.3,
+      };
+    };
+
+    // Seed initial staggered beams across viewport so scene feels alive immediately
+    for (let i = 0; i < Math.min(3, maxBeams); i++) {
+      const b = spawnBeam();
+      b.head = b.axis === "x" ? Math.random() * width : Math.random() * height;
+      beams.push(b);
     }
 
-    // Active data packets travelling across node connections
-    const packets: Packet[] = [];
-    const maxPackets = isMobile ? 8 : 16;
+    let lastSpawn = performance.now();
 
-    // Mouse tracker
-    const mouse = { x: -1000, y: -1000, isActive: false };
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.isActive = true;
+    const drawGrid = () => {
+      const lineColor = isDark ? "rgba(255, 255, 255, 0.045)" : "rgba(24, 24, 27, 0.048)";
+      const tickColor = isDark ? "rgba(59, 130, 246, 0.18)" : "rgba(37, 99, 235, 0.16)";
+
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+
+      for (let x = GRID_SIZE; x < width; x += GRID_SIZE) {
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, height);
+      }
+      for (let y = GRID_SIZE; y < height; y += GRID_SIZE) {
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(width, y + 0.5);
+      }
+      ctx.stroke();
+
+      // Subtle architectural crosshairs at grid intersections
+      ctx.strokeStyle = tickColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = GRID_SIZE; x < width; x += GRID_SIZE) {
+        for (let y = GRID_SIZE; y < height; y += GRID_SIZE) {
+          ctx.moveTo(x - 2.5, y + 0.5);
+          ctx.lineTo(x + 3.5, y + 0.5);
+          ctx.moveTo(x + 0.5, y - 2.5);
+          ctx.lineTo(x + 0.5, y + 3.5);
+        }
+      }
+      ctx.stroke();
     };
-    const handleMouseLeave = () => {
-      mouse.isActive = false;
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
+    const drawBeams = (now: number) => {
+      if (!prefersReducedMotion && beams.length < maxBeams && now - lastSpawn > 950) {
+        beams.push(spawnBeam());
+        lastSpawn = now;
+      }
 
-    let time = 0;
-
-    // Main render loop
-    const render = () => {
-      time += 0.02;
-      ctx.clearRect(0, 0, width, height);
-
-      // 1. Update and draw nodes
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-
-        // Motion physics
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const beam = beams[i];
         if (!prefersReducedMotion) {
-          node.x += node.vx;
-          node.y += node.vy;
-
-          // Bounce smoothly off boundaries
-          if (node.x < 0 || node.x > width) node.vx *= -1;
-          if (node.y < 0 || node.y > height) node.vy *= -1;
-
-          // Subtle cursor avoidance / attraction
-          if (mouse.isActive) {
-            const dx = mouse.x - node.x;
-            const dy = mouse.y - node.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 140 && dist > 10) {
-              const force = (140 - dist) / 140;
-              node.x += (dx / dist) * force * 0.4;
-              node.y += (dy / dist) * force * 0.4;
-            }
-          }
+          beam.head += beam.dir * beam.speed;
         }
 
-        // Draw node core
+        const tail = beam.head - beam.dir * beam.length;
+        const outOfBounds =
+          beam.axis === "x"
+            ? (beam.dir === 1 && tail > width + 40) || (beam.dir === -1 && tail < -40)
+            : (beam.dir === 1 && tail > height + 40) || (beam.dir === -1 && tail < -40);
+
+        if (outOfBounds) {
+          beams.splice(i, 1);
+          continue;
+        }
+
+        const x0 = beam.axis === "x" ? tail : beam.trackPos + 0.5;
+        const y0 = beam.axis === "y" ? tail : beam.trackPos + 0.5;
+        const x1 = beam.axis === "x" ? beam.head : beam.trackPos + 0.5;
+        const y1 = beam.axis === "y" ? beam.head : beam.trackPos + 0.5;
+
+        const gradient = ctx.createLinearGradient(x0, y0, x1, y1);
+        if (isDark) {
+          gradient.addColorStop(0, "rgba(59, 130, 246, 0)");
+          gradient.addColorStop(0.65, `rgba(59, 130, 246, ${0.38 * beam.alpha})`);
+          gradient.addColorStop(1, `rgba(147, 197, 253, ${0.85 * beam.alpha})`);
+        } else {
+          gradient.addColorStop(0, "rgba(37, 99, 235, 0)");
+          gradient.addColorStop(0.65, `rgba(37, 99, 235, ${0.28 * beam.alpha})`);
+          gradient.addColorStop(1, `rgba(37, 99, 235, ${0.72 * beam.alpha})`);
+        }
+
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = node.color;
-        ctx.shadowColor = node.glowColor;
-        ctx.shadowBlur = 8;
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+
+        // Crisp subtle leading pulse point
+        ctx.beginPath();
+        ctx.arc(x1, y1, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(147, 197, 253, ${0.9 * beam.alpha})`
+          : `rgba(37, 99, 235, ${0.8 * beam.alpha})`;
         ctx.fill();
-        ctx.shadowBlur = 0; // Reset shadow for lines
-
-        // Gateway nodes have an outer glowing pulse ring
-        if (node.isGateway) {
-          const pulse = (Math.sin(time + node.pulsePhase) + 1) / 2;
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, node.radius + 4 + pulse * 3, 0, Math.PI * 2);
-          ctx.strokeStyle = node.color;
-          ctx.lineWidth = 0.8;
-          ctx.globalAlpha = 0.25 + pulse * 0.25;
-          ctx.stroke();
-          ctx.globalAlpha = 1.0;
-        }
       }
+    };
 
-      // 2. Draw connections between nodes
-      const activeConnections: [number, number][] = [];
-
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const nodeA = nodes[i];
-          const nodeB = nodes[j];
-
-          const dx = nodeA.x - nodeB.x;
-          const dy = nodeA.y - nodeB.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < maxConnectionDistance) {
-            activeConnections.push([i, j]);
-            const alpha = (1 - dist / maxConnectionDistance) * 0.22;
-
-            ctx.beginPath();
-            ctx.moveTo(nodeA.x, nodeA.y);
-            ctx.lineTo(nodeB.x, nodeB.y);
-            ctx.strokeStyle = nodeA.color;
-            ctx.globalAlpha = alpha;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
-          }
-        }
-      }
-
-      // 3. Draw connections to mouse cursor
-      if (mouse.isActive) {
-        for (let i = 0; i < nodes.length; i++) {
-          const node = nodes[i];
-          const dx = mouse.x - node.x;
-          const dy = mouse.y - node.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < mouseConnectionDistance) {
-            const alpha = (1 - dist / mouseConnectionDistance) * 0.45;
-            ctx.beginPath();
-            ctx.moveTo(node.x, node.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = "#3B82F6";
-            ctx.globalAlpha = alpha;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
-          }
-        }
-      }
-
-      // 4. Spawn and update data packets along active connections
-      if (!prefersReducedMotion && activeConnections.length > 0) {
-        if (packets.length < maxPackets && Math.random() < 0.08) {
-          const randomConn = activeConnections[Math.floor(Math.random() * activeConnections.length)];
-          packets.push({
-            fromIndex: randomConn[0],
-            toIndex: randomConn[1],
-            progress: 0,
-            speed: Math.random() * 0.012 + 0.008,
-            color: nodes[randomConn[0]].color,
-          });
-        }
-
-        // Render traveling data packets
-        for (let p = packets.length - 1; p >= 0; p--) {
-          const packet = packets[p];
-          packet.progress += packet.speed;
-
-          if (packet.progress >= 1) {
-            packets.splice(p, 1);
-            continue;
-          }
-
-          const from = nodes[packet.fromIndex];
-          const to = nodes[packet.toIndex];
-          if (!from || !to) {
-            packets.splice(p, 1);
-            continue;
-          }
-
-          const currentX = from.x + (to.x - from.x) * packet.progress;
-          const currentY = from.y + (to.y - from.y) * packet.progress;
-
-          ctx.beginPath();
-          ctx.arc(currentX, currentY, 2, 0, Math.PI * 2);
-          ctx.fillStyle = packet.color;
-          ctx.shadowColor = packet.color;
-          ctx.shadowBlur = 6;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-      }
+    const render = (now: number) => {
+      ctx.clearRect(0, 0, width, height);
+      drawGrid();
+      drawBeams(now);
 
       if (!prefersReducedMotion) {
         animationFrameId = requestAnimationFrame(render);
       }
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("theme-change", syncTheme);
       cancelAnimationFrame(animationFrameId);
     };
   }, [prefersReducedMotion]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#fafafa] dark:bg-[#06070a] transition-colors duration-200">
-      {/* 1. Razor-thin Top Horizon Glow Line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/30 dark:via-blue-500/45 to-transparent z-10" />
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#fafafa] dark:bg-[#050608] transition-colors duration-200">
+      {/* Top 1px Architectural Horizon Hairline */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/35 dark:via-blue-500/45 to-transparent z-10" />
 
-      {/* 2. Top-Center Ambient Overhead Aura */}
-      <div 
-        className="absolute top-[-25%] left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] lg:w-[1100px] h-[400px] sm:h-[500px] rounded-[100%] blur-[130px] pointer-events-none opacity-25 dark:opacity-40 z-1"
+      {/* Subtle Overhead Cobalt Ambient Aura */}
+      <div
+        className="absolute top-[-28%] left-1/2 -translate-x-1/2 w-[680px] sm:w-[950px] lg:w-[1150px] h-[420px] sm:h-[520px] rounded-full blur-[130px] pointer-events-none opacity-25 dark:opacity-35 z-1"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.12) 45%, rgba(6, 7, 10, 0) 75%)",
+          background:
+            "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.24) 0%, rgba(37, 99, 235, 0.1) 45%, rgba(0, 0, 0, 0) 75%)",
         }}
       />
 
-      {/* 3. Subtle CAD Background Grid (Faint architectural baseline) */}
-      <svg
-        className="absolute inset-0 w-full h-full opacity-[0.06] dark:opacity-[0.09] z-1"
-        style={{
-          maskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 85%)",
-          WebkitMaskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 85%)",
-        }}
-      >
-        <defs>
-          <pattern id="network-cad-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path
-              d="M 48 0 L 0 0 0 48"
-              fill="none"
-              stroke="rgba(113, 113, 122, 0.35)"
-              strokeWidth="0.6"
-              strokeDasharray="2 4"
-            />
-            <path
-              d="M 0 3 L 0 -3 M -3 0 L 3 0"
-              stroke="#3B82F6"
-              strokeWidth="0.75"
-              opacity="0.55"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#network-cad-grid)" />
-      </svg>
-
-      {/* 4. Interactive Distributed Cloud Nodes & Fiber Network Canvas */}
+      {/* Precision Architectural Grid + Signal Beams Canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-2 pointer-events-none opacity-65 dark:opacity-100"
+        className="absolute inset-0 w-full h-full z-2 pointer-events-none"
       />
 
-      {/* 5. Center Radial Depth Vignette (Guarantees crisp typography contrast) */}
-      <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#06070a_88%)] z-3" />
-      <div className="dark:hidden absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#fafafa_88%)] z-3" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa] dark:to-[#06070a] z-3" />
-
-      {/* 6. Subtle Film Grain */}
-      <div
-        className="absolute inset-0 opacity-[0.018] mix-blend-overlay pointer-events-none z-4"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-        }}
-      />
+      {/* Smooth Radial & Bottom Vignette for Clean Section Transitions */}
+      <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#000000_92%)] z-3" />
+      <div className="dark:hidden absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#fafafa_92%)] z-3" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa] dark:to-black z-3" />
     </div>
   );
 }
