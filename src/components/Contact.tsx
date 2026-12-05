@@ -256,7 +256,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:bg-zinc-700 dark:bg-white dark:hover:bg-zinc-200 dark:disabled:bg-zinc-300 text-white dark:text-black font-sans text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-accent hover:bg-brand-accent/90 disabled:opacity-60 text-white font-sans text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Send size={15} />
                   <span>{isSending ? "Sending..." : "Send Message"}</span>

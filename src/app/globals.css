@@ -8,7 +8,7 @@
   --brand-border: #e4e4e7;
   --brand-text-primary: #09090b;
   --brand-text-muted: #52525b;
-  --brand-accent: #7c3aed;
+  --brand-accent: #2563eb;
 }
 
 .dark {
@@ -17,7 +17,7 @@
   --brand-border: #16161e;
   --brand-text-primary: #eaeff7;
   --brand-text-muted: #8d99b3;
-  --brand-accent: #8b5cf6;
+  --brand-accent: #3b82f6;
 }
 
 @theme inline {
@@ -73,7 +73,7 @@ body {
 
 /* Text Selection styling */
 ::selection {
-  background-color: rgba(139, 92, 246, 0.2);
+  background-color: rgba(59, 130, 246, 0.22);
   color: var(--brand-accent);
 }
 

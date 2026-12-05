@@ -130,9 +130,9 @@ export default function TechStack() {
               ),
             },
             { name: "Express.js", icon: <Layers className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200" /> },
-            { name: "Microservices", icon: <Boxes className="w-3.5 h-3.5 text-teal-600 dark:text-[#4FD1C5]" /> },
+            { name: "Microservices", icon: <Boxes className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" /> },
             { name: "REST APIs", icon: <Workflow className="w-3.5 h-3.5 text-brand-accent" /> },
-            { name: "API Gateway", icon: <Network className="w-3.5 h-3.5 text-teal-600 dark:text-[#4FD1C5]" /> },
+            { name: "API Gateway", icon: <Network className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" /> },
             { name: "Apache Kafka", icon: <MessageSquare className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200" /> },
             { name: "RabbitMQ", icon: <MessageSquare className="w-3.5 h-3.5 text-[#ea580c] dark:text-[#FF6600]" /> },
             { name: "OAuth 2.0", icon: <KeyRound className="w-3.5 h-3.5 text-[#d97706] dark:text-[#F59E0B]" /> },
@@ -244,7 +244,7 @@ export default function TechStack() {
     {
       title: "System Design",
       subtitle: "Core distributed architecture, scalability, and reliability concepts",
-      headerIcon: <Cpu className="w-4 h-4 text-teal-600 dark:text-[#4FD1C5]" />,
+      headerIcon: <Cpu className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
       colSpanClass: "lg:col-span-3",
       groups: [
         {

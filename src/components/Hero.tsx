@@ -86,7 +86,7 @@ export default function Hero() {
                 className="group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-zinc-300 dark:border-white/15 bg-white/80 dark:bg-black/60 hover:bg-zinc-100 dark:hover:bg-[#0f1420] hover:border-zinc-400 dark:hover:border-white/30 text-zinc-900 dark:text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
               >
                 <span>Download CV</span>
-                <span className="text-teal-700 dark:text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                <span className="text-blue-600 dark:text-blue-400 text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
               </a>
             </motion.div>
 

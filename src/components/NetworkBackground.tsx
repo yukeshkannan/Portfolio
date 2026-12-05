@@ -52,12 +52,12 @@ export default function NetworkBackground() {
     handleResize();
     window.addEventListener("resize", handleResize);
 
-    // Theme color palette (Cyan, Violet, Sky, Emerald)
+    // Engineering Blue & Slate palette
     const nodeColors = [
-      { color: "#4FD1C5", glow: "rgba(79, 209, 197, 0.4)" }, // Teal / Cyan
-      { color: "#8B5CF6", glow: "rgba(139, 92, 246, 0.4)" }, // Violet
+      { color: "#3B82F6", glow: "rgba(59, 130, 246, 0.4)" }, // Cobalt Blue
       { color: "#38BDF8", glow: "rgba(56, 189, 248, 0.4)" }, // Sky Blue
-      { color: "#10B981", glow: "rgba(16, 185, 129, 0.4)" }, // Emerald
+      { color: "#60A5FA", glow: "rgba(96, 165, 250, 0.35)" }, // Soft Blue
+      { color: "#2563EB", glow: "rgba(37, 99, 235, 0.35)" }, // Deep Blue
     ];
 
     // Node population based on viewport size
@@ -201,7 +201,7 @@ export default function NetworkBackground() {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = "#4FD1C5";
+            ctx.strokeStyle = "#3B82F6";
             ctx.globalAlpha = alpha;
             ctx.lineWidth = 1;
             ctx.stroke();
@@ -271,13 +271,13 @@ export default function NetworkBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#fafafa] dark:bg-[#06070a] transition-colors duration-200">
       {/* 1. Razor-thin Top Horizon Glow Line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/25 dark:via-[#4FD1C5]/40 via-violet-500/20 dark:via-[#8B5CF6]/30 to-transparent z-10" />
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/30 dark:via-blue-500/45 to-transparent z-10" />
 
       {/* 2. Top-Center Ambient Overhead Aura */}
       <div 
         className="absolute top-[-25%] left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] lg:w-[1100px] h-[400px] sm:h-[500px] rounded-[100%] blur-[130px] pointer-events-none opacity-25 dark:opacity-40 z-1"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(79, 209, 197, 0.2) 0%, rgba(139, 92, 246, 0.14) 40%, rgba(6, 7, 10, 0) 75%)",
+          background: "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.12) 45%, rgba(6, 7, 10, 0) 75%)",
         }}
       />
 
@@ -300,9 +300,9 @@ export default function NetworkBackground() {
             />
             <path
               d="M 0 3 L 0 -3 M -3 0 L 3 0"
-              stroke="#4FD1C5"
+              stroke="#3B82F6"
               strokeWidth="0.75"
-              opacity="0.6"
+              opacity="0.55"
             />
           </pattern>
         </defs>

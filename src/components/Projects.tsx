@@ -48,7 +48,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         {/* Details & Direct Action Section */}
         <div className="p-5 sm:p-6 text-left flex flex-col justify-between flex-grow gap-4">
           <div className="flex flex-col">
-            <span className="font-mono text-[11px] text-teal-700 dark:text-[#4FD1C5] font-medium tracking-wide mb-1.5">
+            <span className="font-mono text-[11px] text-blue-600 dark:text-blue-400 font-medium tracking-wide mb-1.5">
               {project.displayCategory}
             </span>
 
@@ -134,7 +134,7 @@ export default function Projects() {
             onClick={() => setFilter("All")}
             className={`py-1.5 px-3 rounded-lg border transition-all duration-200 flex items-center gap-1.5 cursor-pointer text-xs ${
               filter === "All"
-                ? "bg-teal-50 border-teal-500/40 text-teal-700 dark:bg-[#4FD1C5]/10 dark:border-[#4FD1C5]/40 dark:text-[#4FD1C5] font-semibold"
+                ? "bg-blue-50 border-blue-500/40 text-blue-700 dark:bg-blue-500/10 dark:border-blue-500/40 dark:text-blue-400 font-semibold"
                 : "border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:border-zinc-300 dark:border-brand-border/40 dark:bg-brand-card/40 dark:text-brand-text-muted dark:hover:text-white dark:hover:border-brand-border/80"
             }`}
           >
@@ -145,7 +145,7 @@ export default function Projects() {
             onClick={() => setFilter("Web Development")}
             className={`py-1.5 px-3 rounded-lg border transition-all duration-200 flex items-center gap-1.5 cursor-pointer text-xs ${
               filter === "Web Development"
-                ? "bg-teal-50 border-teal-500/40 text-teal-700 dark:bg-[#4FD1C5]/10 dark:border-[#4FD1C5]/40 dark:text-[#4FD1C5] font-semibold"
+                ? "bg-blue-50 border-blue-500/40 text-blue-700 dark:bg-blue-500/10 dark:border-blue-500/40 dark:text-blue-400 font-semibold"
                 : "border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:border-zinc-300 dark:border-brand-border/40 dark:bg-brand-card/40 dark:text-brand-text-muted dark:hover:text-white dark:hover:border-brand-border/80"
             }`}
           >
@@ -156,7 +156,7 @@ export default function Projects() {
             onClick={() => setFilter("System Design")}
             className={`py-1.5 px-3 rounded-lg border transition-all duration-200 flex items-center gap-1.5 cursor-pointer text-xs ${
               filter === "System Design"
-                ? "bg-teal-50 border-teal-500/40 text-teal-700 dark:bg-[#4FD1C5]/10 dark:border-[#4FD1C5]/40 dark:text-[#4FD1C5] font-semibold"
+                ? "bg-blue-50 border-blue-500/40 text-blue-700 dark:bg-blue-500/10 dark:border-blue-500/40 dark:text-blue-400 font-semibold"
                 : "border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 hover:border-zinc-300 dark:border-brand-border/40 dark:bg-brand-card/40 dark:text-brand-text-muted dark:hover:text-white dark:hover:border-brand-border/80"
             }`}
           >

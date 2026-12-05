@@ -47,7 +47,7 @@ export default function Experience() {
                         className="text-zinc-400 dark:text-zinc-600 group-hover:text-brand-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                       />
                     </h3>
-                    <div className="text-sm font-medium text-teal-700 dark:text-[#4FD1C5] mt-0.5">
+                    <div className="text-sm font-medium text-blue-600 dark:text-blue-400 mt-0.5">
                       {exp.company}
                     </div>
                   </div>
