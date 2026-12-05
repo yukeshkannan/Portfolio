@@ -82,9 +82,3 @@ body {
   outline: 2px solid var(--brand-accent);
   outline-offset: 4px;
 }
-
-/* Seamless edge feathering for dark-mode Hero portrait */
-.dark .hero-portrait-mask {
-  -webkit-mask-image: radial-gradient(closest-side at 50% 47%, #000000 54%, transparent 98%);
-  mask-image: radial-gradient(closest-side at 50% 47%, #000000 54%, transparent 98%);
-}

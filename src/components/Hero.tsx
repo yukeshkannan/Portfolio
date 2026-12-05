@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
+import NetworkBackground from "./NetworkBackground";
 
 export default function Hero() {
   const containerVariants: Variants = {
@@ -33,6 +34,9 @@ export default function Hero() {
       id="home"
       className="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 overflow-hidden bg-brand-bg relative w-full"
     >
+      {/* Distributed Cloud Nodes Background */}
+      <NetworkBackground />
+
       {/* Main Two-Column Hero Content */}
       <div className="max-w-6xl w-full mx-auto relative z-10">
         <motion.div
@@ -126,16 +130,16 @@ export default function Hero() {
             variants={itemVariants}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-[270px] sm:w-[330px] lg:w-[400px] aspect-[4/5] rounded-2xl dark:rounded-none overflow-hidden border border-zinc-900/10 dark:border-0 bg-transparent shadow-xl shadow-black/10 dark:shadow-none">
+            <div className="relative w-[250px] sm:w-[300px] lg:w-[350px] aspect-[4/5] rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.1] bg-zinc-100 dark:bg-[#0c0e14] shadow-xl dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               <Image
                 src="/yukesh-portrait.jpg"
                 alt={PORTFOLIO_CONFIG.fullName}
                 fill
                 loading="eager"
-                sizes="(max-width: 640px) 270px, (max-width: 1024px) 330px, 400px"
-                className="object-cover object-top hero-portrait-mask dark:brightness-95 dark:contrast-105"
+                sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
+                className="object-cover object-top"
               />
-              <div className="hidden dark:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/60 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 dark:from-[#06070a]/45 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>
