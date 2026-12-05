@@ -74,7 +74,6 @@ export const metadata: Metadata = {
     title: PORTFOLIO_CONFIG.metadata.title,
     description: PORTFOLIO_CONFIG.metadata.description,
     images: ["/og-image.png"],
-    creator: "@yukesh",
   },
 };
 

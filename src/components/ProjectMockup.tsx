@@ -13,16 +13,17 @@ interface ProjectMockupProps {
 export default function ProjectMockup({ projectId, themeColor, image, title }: ProjectMockupProps) {
   if (image) {
     return (
-      <div className="w-full h-full overflow-hidden relative select-none bg-[#09090c]">
-        <Image
-          src={image}
-          alt={title || projectId}
-          fill
-          loading="eager"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090c]/55 via-transparent to-transparent pointer-events-none" />
+      <div className="w-full h-full overflow-hidden relative select-none bg-[#09090c] p-2 sm:p-2.5 flex items-center justify-center">
+        <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#0c0c10]">
+          <Image
+            src={image}
+            alt={title || projectId}
+            fill
+            loading="eager"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
       </div>
     );
   }

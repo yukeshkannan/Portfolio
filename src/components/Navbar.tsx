@@ -5,14 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 
 const navLinks = [
-  { name: "home", href: "/#home", id: "home", code: "01", label: "// home" },
-  { name: "tech stack", href: "/#tech-stack", id: "tech-stack", code: "02", label: "// expertise" },
-  { name: "projects", href: "/#projects", id: "projects", code: "03", label: "// projects" },
-  { name: "experience", href: "/#experience", id: "experience", code: "04", label: "// experience" },
-  { name: "contact", href: "/#contact", id: "contact", code: "05", label: "// contact" },
+  { name: "Home", href: "/#home", id: "home" },
+  { name: "Projects", href: "/#projects", id: "projects" },
+  { name: "Experience", href: "/#experience", id: "experience" },
+  { name: "Tech Stack", href: "/#tech-stack", id: "tech-stack" },
+  { name: "Contact", href: "/#contact", id: "contact" },
 ];
 
 export default function Navbar() {
@@ -21,7 +21,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
@@ -32,7 +31,6 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -44,11 +42,10 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Intersection Observer to trace currently visible viewport section
   useEffect(() => {
     if (pathname !== "/") return;
 
-    const sections = ["home", "tech-stack", "projects", "experience", "contact"];
+    const sections = ["home", "projects", "experience", "tech-stack", "contact"];
     const visibleSections: Record<string, boolean> = {};
     let observer: IntersectionObserver;
 
@@ -59,7 +56,6 @@ export default function Navbar() {
             visibleSections[entry.target.id] = entry.isIntersecting;
           });
 
-          // Determine active section by finding which visible section's center is closest to the viewport's center
           let active = "";
           let minDistance = Infinity;
           const middleOfScreen = window.innerHeight / 2;
@@ -85,7 +81,7 @@ export default function Navbar() {
         },
         {
           threshold: 0,
-          rootMargin: "-20% 0px -40% 0px", // Observe changes across most of the viewport
+          rootMargin: "-20% 0px -40% 0px",
         }
       );
 
@@ -101,7 +97,6 @@ export default function Navbar() {
     };
   }, [pathname]);
 
-  // Programmatic scroll navigation to hide URL hashes
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
@@ -113,7 +108,6 @@ export default function Navbar() {
       }
     } else {
       router.push("/");
-      // Short delay to allow route navigation before scrolling
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
@@ -125,131 +119,113 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/90 border-b border-white/[0.05] backdrop-blur-md py-3.5 sm:py-4 px-4 sm:px-6 md:px-12 flex justify-between items-center transition-all duration-300">
-        {/* Brand Logo 'Yukesh._.' */}
-        <Link
-          href="/#home"
-          onClick={(e) => handleNavClick(e, "/#home", "home")}
-          className="font-mono text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#4FD1C5] flex items-center select-none"
-        >
-          {PORTFOLIO_CONFIG.name}
-          <span className="text-white">.</span>
-          <motion.span
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-            className="text-brand-accent"
+      <header className="fixed top-0 left-0 right-0 z-50 bg-black/85 border-b border-white/[0.06] backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 h-16 flex justify-between items-center">
+          {/* Brand Wordmark */}
+          <Link
+            href="/#home"
+            onClick={(e) => handleNavClick(e, "/#home", "home")}
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-white flex items-center select-none"
           >
-            _
-          </motion.span>
-          <span className="text-white">.</span>
-        </Link>
+            {PORTFOLIO_CONFIG.name}
+            <span className="text-brand-accent">.</span>
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-10">
-          {navLinks.map((link) => {
-            const isActive = pathname === "/" ? activeSection === link.id : false;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href, link.id)}
-                className="group flex flex-col items-center select-none cursor-pointer"
-              >
-                {/* Index Number */}
-                <span
-                  className={`font-mono text-[9px] tracking-widest transition-colors duration-250 ${
-                    isActive ? "text-brand-accent font-bold" : "text-brand-text-muted group-hover:text-white"
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-7 lg:gap-9">
+            {navLinks.map((link) => {
+              const isActive = pathname === "/" ? activeSection === link.id : false;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href, link.id)}
+                  className={`relative py-1 font-sans text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                    isActive ? "text-white" : "text-zinc-400 hover:text-white"
                   }`}
                 >
-                  {link.code}
-                </span>
-                {/* Double-slashed Label */}
-                <span
-                  className={`font-mono text-xs md:text-sm tracking-wide mt-0.5 transition-colors duration-250 ${
-                    isActive ? "text-[#4FD1C5] font-semibold" : "text-brand-text-muted group-hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                </span>
-              </a>
-            );
-          })}
-        </nav>
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-brand-accent rounded-full" />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Mobile Hamburger Toggle Button */}
-        <div className="flex items-center gap-3 md:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl border border-white/10 bg-[#0c0c11] text-brand-text-primary hover:text-white hover:border-[#4FD1C5]/40 active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-sm"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {mobileMenuOpen ? <X size={20} className="text-[#4FD1C5]" /> : <Menu size={20} />}
-          </button>
+          {/* Desktop Quick Resume Link */}
+          <div className="hidden md:flex items-center">
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/[0.2] text-zinc-200 text-xs font-medium transition-colors"
+            >
+              <FileText size={13} />
+              <span>Resume</span>
+            </a>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <div className="flex items-center md:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-lg border border-white/10 bg-[#0c0c11] text-zinc-200 hover:text-white hover:border-white/25 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Fullscreen / Sliding Drawer Navigation Overlay */}
+      {/* Mobile Drawer Navigation */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="fixed inset-0 top-[61px] z-40 bg-black/95 backdrop-blur-2xl border-b border-white/10 flex flex-col justify-between p-6 md:hidden overflow-y-auto"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed inset-0 top-16 z-40 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col justify-between p-6 md:hidden overflow-y-auto"
           >
-            <div className="flex flex-col gap-2 pt-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#4FD1C5] font-semibold mb-2">
-                Navigation
-              </span>
-
-              {navLinks.map((link, idx) => {
+            <div className="flex flex-col gap-2 pt-2">
+              {navLinks.map((link) => {
                 const isActive = pathname === "/" ? activeSection === link.id : false;
                 return (
-                  <motion.a
+                  <a
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href, link.id)}
-                    initial={{ opacity: 0, x: -15 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05, duration: 0.2 }}
-                    className={`flex items-center justify-between p-3.5 rounded-xl border transition-all ${
+                    className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors ${
                       isActive
-                        ? "bg-[#4FD1C5]/10 border-[#4FD1C5]/40 text-white shadow-[0_0_15px_rgba(79,209,197,0.15)]"
-                        : "bg-white/[0.02] border-white/[0.06] text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+                        ? "bg-white/[0.06] border-white/[0.18] text-white"
+                        : "bg-white/[0.02] border-white/[0.06] text-zinc-300 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className={`font-mono text-xs ${isActive ? "text-[#4FD1C5] font-bold" : "text-brand-accent"}`}>
-                        {link.code}
-                      </span>
-                      <span className="font-mono text-sm uppercase tracking-wider font-semibold">
-                        {link.name}
-                      </span>
-                    </div>
+                    <span className="font-sans text-sm font-medium">{link.name}</span>
                     <ArrowUpRight
                       size={16}
-                      className={`transition-transform ${isActive ? "text-[#4FD1C5] translate-x-0.5 -translate-y-0.5" : "text-zinc-600"}`}
+                      className={isActive ? "text-brand-accent" : "text-zinc-600"}
                     />
-                  </motion.a>
+                  </a>
                 );
               })}
             </div>
 
-            {/* Mobile Drawer Bottom Quick Action */}
             <div className="pt-6 border-t border-white/[0.08] flex flex-col gap-3">
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 px-4 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs font-semibold tracking-wider uppercase text-center flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.35)]"
+                className="w-full py-3 px-4 rounded-xl bg-white text-black hover:bg-zinc-200 font-sans text-sm font-semibold text-center flex items-center justify-center gap-2 transition-colors"
               >
+                <FileText size={16} />
                 <span>Download Resume</span>
-                <span>↗</span>
               </a>
-              <span className="font-mono text-[9px] text-zinc-500 text-center tracking-widest uppercase">
+              <span className="font-mono text-xs text-zinc-500 text-center">
                 {PORTFOLIO_CONFIG.email}
               </span>
             </div>

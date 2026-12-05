@@ -17,13 +17,8 @@
 
 /* Base styles */
 * {
-  caret-color: transparent;
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
-}
-
-input, textarea, [contenteditable="true"] {
-  caret-color: auto;
 }
 
 html {
@@ -65,29 +60,5 @@ body {
 *:focus-visible {
   outline: 2px solid #8B5CF6;
   outline-offset: 4px;
-}
-
-/* Infinite Marquee animations */
-@keyframes marquee-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-25%); }
-}
-
-@keyframes marquee-right {
-  0% { transform: translateX(-25%); }
-  100% { transform: translateX(0); }
-}
-
-.animate-marquee-left {
-  animation: marquee-left var(--speed, 25s) linear infinite;
-}
-
-.animate-marquee-right {
-  animation: marquee-right var(--speed, 25s) linear infinite;
-}
-
-.animate-marquee-left:hover,
-.animate-marquee-right:hover {
-  animation-play-state: paused;
 }
 

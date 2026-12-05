@@ -57,22 +57,10 @@ export default function Footer() {
           {/* Back to top button */}
           <button
             onClick={scrollToTop}
-            className="w-12 h-12 bg-brand-accent p-[3.5px] flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 hover:shadow-[0_0_18px_rgba(139,92,246,0.65)] active:scale-95 group shrink-0"
+            className="w-10 h-10 rounded-xl bg-[#09090c] border border-white/[0.08] hover:border-white/25 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
             aria-label="Back to top"
           >
-            {/* Inner White Box */}
-            <div className="bg-white w-full h-full relative overflow-hidden">
-              {/* Primary Icon (Slides up and out on hover) */}
-              <ArrowUp
-                size={20}
-                className="text-brand-accent absolute inset-0 m-auto transition-transform duration-600 ease-in-out group-hover:-translate-y-12"
-              />
-              {/* Secondary Icon (Slides up and in on hover) */}
-              <ArrowUp
-                size={20}
-                className="text-brand-accent absolute inset-0 m-auto transition-transform duration-600 ease-in-out translate-y-12 group-hover:translate-y-0"
-              />
-            </div>
+            <ArrowUp size={16} />
           </button>
         </div>
       </div>

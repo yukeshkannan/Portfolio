@@ -25,7 +25,7 @@ export const PORTFOLIO_CONFIG = {
   metadata: {
     title: "Yukesh | Software Engineer (MERN, Cloud & System Design)",
     description: "Software Engineer specializing in MERN stack, scalable cloud infrastructure (AWS), and distributed system design.",
-    url: "https://yukesh.dev",
+    url: "https://portfolio-65twx1xwx-yukeshs-projects-4f1cbb04.vercel.app",
     siteName: "Yukesh Portfolio"
   },
   experience: [

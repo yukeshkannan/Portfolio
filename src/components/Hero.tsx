@@ -1,30 +1,29 @@
 "use client";
 
-import { motion, useReducedMotion, Variants } from "framer-motion";
+import Image from "next/image";
+import { motion, Variants } from "framer-motion";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { PORTFOLIO_CONFIG } from "@/data/portfolioConfig";
 import NetworkBackground from "./NetworkBackground";
 
 export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
-  // Entry animation variants
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
+        staggerChildren: 0.1,
       },
     },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 16 },
+    hidden: { opacity: 0, y: 14 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.5,
         ease: "easeOut",
       },
     },
@@ -33,126 +32,115 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 overflow-hidden bg-brand-bg relative w-full"
+      className="min-h-screen flex items-center justify-center pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 md:px-12 overflow-hidden bg-brand-bg relative w-full"
     >
-      {/* Interactive Distributed Cloud Nodes & Fiber Network Background */}
+      {/* Distributed Cloud Nodes Background */}
       <NetworkBackground />
 
-      {/* Main Single Column Center Layout Content */}
-      <div className="max-w-4xl w-full mx-auto relative z-10 flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
+      {/* Main Two-Column Hero Content */}
+      <div className="max-w-6xl w-full mx-auto relative z-10">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-center justify-center w-full"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
         >
-          {/* Giant Centered Name */}
-          <motion.h1
-            variants={itemVariants}
-            className="font-display font-black text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight sm:tracking-wide uppercase leading-[0.95] mb-3 sm:mb-5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] hover:drop-shadow-[0_0_35px_rgba(255,255,255,0.25)] transition-all duration-700 cursor-default select-none"
-          >
-            {PORTFOLIO_CONFIG.fullName}
-          </motion.h1>
-
-          {/* Centered Job Role */}
-          <motion.p
-            variants={itemVariants}
-            className="font-mono text-[11px] sm:text-xs md:text-sm lg:text-base text-zinc-300 tracking-[0.12em] sm:tracking-[0.18em] uppercase font-bold select-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] max-w-2xl leading-relaxed"
-          >
-            {PORTFOLIO_CONFIG.role}
-          </motion.p>
-
-          {/* Quick Action CTA Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none z-20"
-          >
-            {/* 1. Explore Projects Button */}
-            <a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                const el = document.getElementById("projects");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="relative group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-brand-accent/50"
+          {/* Left Column: Name, Role, CTAs & Quick Links */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <motion.h1
+              variants={itemVariants}
+              className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight uppercase leading-[0.95] mb-4 sm:mb-5 select-none"
             >
-              <span>View Projects</span>
-              <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
-            </a>
+              {PORTFOLIO_CONFIG.fullName}
+            </motion.h1>
 
-            {/* 2. Download Resume / CV Button */}
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-white/15 bg-black/60 hover:bg-[#0f1420] hover:border-white/30 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
+            <motion.p
+              variants={itemVariants}
+              className="font-mono text-xs sm:text-sm md:text-base text-zinc-300 tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold select-none max-w-xl leading-relaxed"
             >
-              <svg 
-                className="w-4 h-4 text-[#4FD1C5] group-hover:scale-110 transition-transform" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
+              {PORTFOLIO_CONFIG.role}
+            </motion.p>
+
+            {/* Quick Action CTA Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-8 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none z-20"
+            >
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("projects");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-brand-accent/50"
               >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="12" y1="18" x2="12" y2="12" />
-                <line x1="9" y1="15" x2="15" y2="15" />
-              </svg>
-              <span>Download CV</span>
-              <span className="text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-            </a>
-          </motion.div>
-        </motion.div>
-      </div>
+                <span>View Projects</span>
+                <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+              </a>
 
-      {/* Bouncing Mouse Scroll Down Indicator at Bottom */}
-      <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center justify-center gap-2.5 select-none pointer-events-none">
-        <span className="font-mono text-[9px] uppercase tracking-[0.32em] text-brand-text-muted/80 drop-shadow-[0_0_8px_rgba(0,0,0,0.5)]">
-          scroll
-        </span>
-        <motion.div
-          animate={prefersReducedMotion ? {} : { y: [0, 6, 0] }}
-          transition={{
-            duration: 2.0,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="w-[22px] h-[36px] rounded-full border border-brand-border flex justify-center pt-2 bg-brand-bg/30 backdrop-blur-[1px] shadow-[0_0_12px_rgba(0,0,0,0.1)]"
-        >
-          <motion.div
-            animate={
-              prefersReducedMotion
-                ? {}
-                : {
-                    y: [-6, 12],
-                    opacity: [0, 1, 1, 0]
-                  }
-            }
-            transition={{
-              duration: 1.8,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, 0.2, 0.8, 1]
-            }}
-            className="text-brand-accent flex items-center justify-center"
-          >
-            <svg
-              className="w-3 h-3 drop-shadow-[0_0_4px_rgba(139,92,246,0.5)] text-brand-accent"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.0"
-              viewBox="0 0 24 24"
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-white/15 bg-black/60 hover:bg-[#0f1420] hover:border-white/30 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
+              >
+                <span>Download CV</span>
+                <span className="text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+              </a>
+            </motion.div>
+
+            {/* Recruiter Quick Social Links */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 flex items-center justify-center lg:justify-start gap-5 text-zinc-400 font-mono text-xs"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+              <a
+                href={PORTFOLIO_CONFIG.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Github size={14} />
+                <span>GitHub</span>
+              </a>
+              <span className="text-zinc-700">&bull;</span>
+              <a
+                href={PORTFOLIO_CONFIG.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Linkedin size={14} />
+                <span>LinkedIn</span>
+              </a>
+              <span className="text-zinc-700">&bull;</span>
+              <a
+                href={`mailto:${PORTFOLIO_CONFIG.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Mail size={14} />
+                <span>Email</span>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Clean Studio Portrait */}
+          <motion.div
+            variants={itemVariants}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-[250px] sm:w-[300px] lg:w-[350px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0c0e14] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+              <Image
+                src="/yukesh-portrait.jpg"
+                alt={PORTFOLIO_CONFIG.fullName}
+                fill
+                loading="eager"
+                sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
+                className="object-cover object-top"
               />
-            </svg>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06070a]/45 via-transparent to-transparent pointer-events-none" />
+            </div>
           </motion.div>
         </motion.div>
       </div>
