@@ -10,6 +10,7 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = () => {
@@ -18,7 +19,15 @@ export default function Contact() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const mailtoFallback = () => {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim() || "Visitor"}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+    );
+    return `mailto:${PORTFOLIO_CONFIG.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -36,13 +45,35 @@ export default function Contact() {
     }
 
     setError("");
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
-    );
+    setSubmitted(false);
+    setIsSending(true);
 
-    window.location.href = `mailto:${PORTFOLIO_CONFIG.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error || "Failed to send message. Please email directly.");
+        return;
+      }
+
+      setSubmitted(true);
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setError("Network error while sending message. Please email directly.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -141,7 +172,7 @@ export default function Contact() {
                     Send a Message
                   </h3>
                   <p className="font-sans text-xs sm:text-sm text-zinc-400 mt-0.5">
-                    Opens your email client pre-addressed to {PORTFOLIO_CONFIG.email}
+                    Delivered straight to my inbox — I typically reply within 24 hours.
                   </p>
                 </div>
                 <Mail size={18} className="text-zinc-500 hidden sm:block" />
@@ -155,13 +186,14 @@ export default function Contact() {
                   <input
                     id="contact-name"
                     type="text"
+                    disabled={isSending}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
                       setSubmitted(false);
                     }}
                     placeholder="Alex Morgan"
-                    className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors disabled:opacity-60"
                   />
                 </div>
 
@@ -172,13 +204,14 @@ export default function Contact() {
                   <input
                     id="contact-email"
                     type="email"
+                    disabled={isSending}
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       setSubmitted(false);
                     }}
                     placeholder="alex@company.com"
-                    className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors"
+                    className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -190,35 +223,43 @@ export default function Contact() {
                 <textarea
                   id="contact-message"
                   rows={4}
+                  disabled={isSending}
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
                     setSubmitted(false);
                   }}
                   placeholder="Tell me about the role, team, or project..."
-                  className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-none"
+                  className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors resize-none disabled:opacity-60"
                 />
               </div>
 
               {error && (
-                <p className="font-sans text-xs text-red-400">
-                  {error}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-red-400">
+                  <span>{error}</span>
+                  <a
+                    href={mailtoFallback()}
+                    className="underline text-zinc-300 hover:text-white"
+                  >
+                    Open email app instead
+                  </a>
+                </div>
               )}
 
               {submitted && !error && (
                 <p className="font-sans text-xs text-emerald-400">
-                  Email draft opened. You can also email directly at {PORTFOLIO_CONFIG.email}.
+                  Message sent successfully! Thank you — I&apos;ll get back to you soon.
                 </p>
               )}
 
               <div className="flex items-center justify-end pt-1">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-sans text-sm font-semibold transition-colors cursor-pointer"
+                  disabled={isSending}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 disabled:bg-zinc-300 text-black font-sans text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Send size={15} />
-                  <span>Send Message</span>
+                  <span>{isSending ? "Sending..." : "Send Message"}</span>
                 </button>
               </div>
             </form>
