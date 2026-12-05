@@ -53,7 +53,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const senderEmail = process.env.BREVO_SENDER_EMAIL || "yukesh785.in@gmail.com";
+    const senderEmail = process.env.BREVO_SENDER_EMAIL || PORTFOLIO_CONFIG.email;
     const recipientEmail = process.env.BREVO_TO_EMAIL || PORTFOLIO_CONFIG.email;
 
     const safeName = escapeHtml(name);
