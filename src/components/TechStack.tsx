@@ -14,6 +14,9 @@ import {
   Server,
   Cloud,
   Cpu,
+  GitBranch,
+  KeyRound,
+  Boxes,
 } from "lucide-react";
 
 interface SkillItem {
@@ -112,7 +115,7 @@ export default function TechStack() {
     },
     {
       title: "Backend & APIs",
-      subtitle: "Service layers, gateways, queues, and auth workflows",
+      subtitle: "Microservices, gateways, event streaming, and auth workflows",
       headerIcon: <Server className="w-4 h-4 text-[#339933]" />,
       colSpanClass: "lg:col-span-2",
       groups: [
@@ -127,9 +130,12 @@ export default function TechStack() {
               ),
             },
             { name: "Express.js", icon: <Layers className="w-3.5 h-3.5 text-zinc-200" /> },
+            { name: "Microservices", icon: <Boxes className="w-3.5 h-3.5 text-[#4FD1C5]" /> },
             { name: "REST APIs", icon: <Workflow className="w-3.5 h-3.5 text-brand-accent" /> },
             { name: "API Gateway", icon: <Network className="w-3.5 h-3.5 text-[#4FD1C5]" /> },
+            { name: "Apache Kafka", icon: <MessageSquare className="w-3.5 h-3.5 text-zinc-200" /> },
             { name: "RabbitMQ", icon: <MessageSquare className="w-3.5 h-3.5 text-[#FF6600]" /> },
+            { name: "OAuth 2.0", icon: <KeyRound className="w-3.5 h-3.5 text-[#F59E0B]" /> },
             { name: "JWT & RBAC", icon: <Shield className="w-3.5 h-3.5 text-[#10B981]" /> },
           ],
         },
@@ -226,7 +232,9 @@ export default function TechStack() {
               ),
             },
             { name: "PM2", icon: <Server className="w-3.5 h-3.5 text-zinc-300" /> },
+            { name: "GitHub Actions", icon: <GitBranch className="w-3.5 h-3.5 text-[#38BDF8]" /> },
             { name: "CI / CD", icon: <RefreshCw className="w-3.5 h-3.5 text-brand-accent" /> },
+            { name: "Git & GitHub", icon: <GitBranch className="w-3.5 h-3.5 text-[#F05032]" /> },
             { name: "Linux", icon: <Terminal className="w-3.5 h-3.5 text-[#FCC624]" /> },
           ],
         },

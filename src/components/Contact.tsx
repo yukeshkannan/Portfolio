@@ -192,7 +192,7 @@ export default function Contact() {
                       setName(e.target.value);
                       setSubmitted(false);
                     }}
-                    placeholder="Alex Morgan"
+                    placeholder={PORTFOLIO_CONFIG.name}
                     className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors disabled:opacity-60"
                   />
                 </div>
@@ -210,7 +210,7 @@ export default function Contact() {
                       setEmail(e.target.value);
                       setSubmitted(false);
                     }}
-                    placeholder="alex@company.com"
+                    placeholder={PORTFOLIO_CONFIG.email}
                     className="w-full rounded-xl bg-black/50 border border-white/[0.08] focus:border-white/30 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none transition-colors disabled:opacity-60"
                   />
                 </div>
