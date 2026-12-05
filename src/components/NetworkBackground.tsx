@@ -269,13 +269,13 @@ export default function NetworkBackground() {
   }, [prefersReducedMotion]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#06070a]">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 bg-[#fafafa] dark:bg-[#06070a] transition-colors duration-200">
       {/* 1. Razor-thin Top Horizon Glow Line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#4FD1C5]/40 via-[#8B5CF6]/30 to-transparent z-10" />
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-teal-500/25 dark:via-[#4FD1C5]/40 via-violet-500/20 dark:via-[#8B5CF6]/30 to-transparent z-10" />
 
       {/* 2. Top-Center Ambient Overhead Aura */}
       <div 
-        className="absolute top-[-25%] left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] lg:w-[1100px] h-[400px] sm:h-[500px] rounded-[100%] blur-[130px] pointer-events-none opacity-40 z-1"
+        className="absolute top-[-25%] left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] lg:w-[1100px] h-[400px] sm:h-[500px] rounded-[100%] blur-[130px] pointer-events-none opacity-25 dark:opacity-40 z-1"
         style={{
           background: "radial-gradient(ellipse at center, rgba(79, 209, 197, 0.2) 0%, rgba(139, 92, 246, 0.14) 40%, rgba(6, 7, 10, 0) 75%)",
         }}
@@ -283,7 +283,7 @@ export default function NetworkBackground() {
 
       {/* 3. Subtle CAD Background Grid (Faint architectural baseline) */}
       <svg
-        className="absolute inset-0 w-full h-full opacity-[0.09] z-1"
+        className="absolute inset-0 w-full h-full opacity-[0.06] dark:opacity-[0.09] z-1"
         style={{
           maskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 85%)",
           WebkitMaskImage: "radial-gradient(ellipse 75% 65% at 50% 40%, black 25%, transparent 85%)",
@@ -294,7 +294,7 @@ export default function NetworkBackground() {
             <path
               d="M 48 0 L 0 0 0 48"
               fill="none"
-              stroke="rgba(255, 255, 255, 0.28)"
+              stroke="rgba(113, 113, 122, 0.35)"
               strokeWidth="0.6"
               strokeDasharray="2 4"
             />
@@ -312,12 +312,13 @@ export default function NetworkBackground() {
       {/* 4. Interactive Distributed Cloud Nodes & Fiber Network Canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-2 pointer-events-none"
+        className="absolute inset-0 w-full h-full z-2 pointer-events-none opacity-65 dark:opacity-100"
       />
 
       {/* 5. Center Radial Depth Vignette (Guarantees crisp typography contrast) */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#06070a_88%)] z-3" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#06070a] z-3" />
+      <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#06070a_88%)] z-3" />
+      <div className="dark:hidden absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,#fafafa_88%)] z-3" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa] dark:to-[#06070a] z-3" />
 
       {/* 6. Subtle Film Grain */}
       <div

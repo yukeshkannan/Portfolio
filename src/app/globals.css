@@ -1,14 +1,34 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand-bg: #000000;
-  --color-brand-card: #0c0c10;
-  --color-brand-border: #16161e;
-  --color-brand-text-primary: #EAEFF7;
-  --color-brand-text-muted: #8D99B3;
-  --color-brand-accent: #8B5CF6;
-  --color-brand-cta: #8B5CF6;
-  --color-brand-success: #8B5CF6;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-bg: #fafafa;
+  --brand-card: #ffffff;
+  --brand-border: #e4e4e7;
+  --brand-text-primary: #09090b;
+  --brand-text-muted: #52525b;
+  --brand-accent: #7c3aed;
+}
+
+.dark {
+  --brand-bg: #000000;
+  --brand-card: #09090c;
+  --brand-border: #16161e;
+  --brand-text-primary: #eaeff7;
+  --brand-text-muted: #8d99b3;
+  --brand-accent: #8b5cf6;
+}
+
+@theme inline {
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-card: var(--brand-card);
+  --color-brand-border: var(--brand-border);
+  --color-brand-text-primary: var(--brand-text-primary);
+  --color-brand-text-muted: var(--brand-text-muted);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-cta: var(--brand-accent);
+  --color-brand-success: var(--brand-accent);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
@@ -28,37 +48,37 @@ html {
 }
 
 body {
-  background-color: #000000;
-  color: #EAEFF7;
+  background-color: var(--brand-bg);
+  color: var(--brand-text-primary);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   max-width: 100vw;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Custom scrollbar for high-end feel */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--brand-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #16161e;
+  background: var(--brand-border);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: var(--brand-accent);
 }
 
 /* Text Selection styling */
 ::selection {
   background-color: rgba(139, 92, 246, 0.2);
-  color: #8B5CF6;
+  color: var(--brand-accent);
 }
 
 /* Focus outline for accessibility */
 *:focus-visible {
-  outline: 2px solid #8B5CF6;
+  outline: 2px solid var(--brand-accent);
   outline-offset: 4px;
 }
-

@@ -42,19 +42,19 @@ export default function TechStack() {
     {
       title: "Frontend",
       subtitle: "Modern React UI architecture & state management",
-      headerIcon: <Atom className="w-4 h-4 text-[#61DAFB]" />,
+      headerIcon: <Atom className="w-4 h-4 text-[#0ea5e9] dark:text-[#61DAFB]" />,
       colSpanClass: "lg:col-span-2",
       groups: [
         {
           items: [
             {
               name: "React",
-              icon: <Atom className="w-3.5 h-3.5 text-[#61DAFB]" />,
+              icon: <Atom className="w-3.5 h-3.5 text-[#0ea5e9] dark:text-[#61DAFB]" />,
             },
             {
               name: "Next.js",
               icon: (
-                <svg viewBox="0 0 180 180" className="w-3.5 h-3.5 fill-current text-white">
+                <svg viewBox="0 0 180 180" className="w-3.5 h-3.5 fill-current text-zinc-900 dark:text-white">
                   <path d="M127.3 147.2L68.7 72.3V147.2H54V47.2H68.7L127.3 122.1V47.2H142V147.2H127.3Z" />
                 </svg>
               ),
@@ -71,7 +71,7 @@ export default function TechStack() {
             {
               name: "JavaScript",
               icon: (
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#F7DF1E]">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#d97706] dark:text-[#F7DF1E]">
                   <path d="M0 0h24v24H0V0zm20.06 17.052c-.13-.756-.756-1.157-1.724-1.586-.775-.328-1.554-.62-1.554-1.155 0-.441.345-.788.892-.788.547 0 .902.243 1.113.62.189.33.19.33.629.096l.36-.21c.23-.134.195-.235.088-.419-.487-.83-1.344-1.218-2.189-1.218-1.42 0-2.3.931-2.3 2.14 0 1.671 1.242 2.068 2.217 2.477.719.302 1.153.528 1.153.974 0 .428-.427.764-1.002.764-.783 0-1.293-.412-1.488-.933-.082-.222-.162-.26-.37-.14l-.39.227c-.208.122-.164.259-.092.417.43.948 1.34 1.468 2.35 1.468 1.581 0 2.593-.91 2.593-2.228zm-8.06-2.42c-.08-.172-.166-.239-.36-.121l-.39.227c-.22.129-.19.24-.099.419.45.875 1.201 1.341 2.229 1.341 1.152 0 1.93-.611 1.93-2.029V11.23h-.84v3.136c0 .884-.39 1.258-1.1 1.258-.709 0-1.109-.387-1.319-1.042z" />
                 </svg>
               ),
@@ -87,7 +87,7 @@ export default function TechStack() {
             {
               name: "Tailwind CSS",
               icon: (
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#38BDF8]">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#0284c7] dark:text-[#38BDF8]">
                   <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
                 </svg>
               ),
@@ -116,7 +116,7 @@ export default function TechStack() {
     {
       title: "Backend & APIs",
       subtitle: "Microservices, gateways, event streaming, and auth workflows",
-      headerIcon: <Server className="w-4 h-4 text-[#339933]" />,
+      headerIcon: <Server className="w-4 h-4 text-[#16a34a] dark:text-[#339933]" />,
       colSpanClass: "lg:col-span-2",
       groups: [
         {
@@ -124,20 +124,20 @@ export default function TechStack() {
             {
               name: "Node.js",
               icon: (
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#339933]">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#16a34a] dark:text-[#339933]">
                   <path d="M12 1.34L3.25 6.4v10.2L12 21.66l8.75-5.06V6.4L12 1.34zm0 2.58l6.39 3.69v7.38L12 18.68 5.61 14.99V7.61L12 3.92z" />
                 </svg>
               ),
             },
-            { name: "Express.js", icon: <Layers className="w-3.5 h-3.5 text-zinc-200" /> },
-            { name: "Microservices", icon: <Boxes className="w-3.5 h-3.5 text-[#4FD1C5]" /> },
+            { name: "Express.js", icon: <Layers className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200" /> },
+            { name: "Microservices", icon: <Boxes className="w-3.5 h-3.5 text-teal-600 dark:text-[#4FD1C5]" /> },
             { name: "REST APIs", icon: <Workflow className="w-3.5 h-3.5 text-brand-accent" /> },
-            { name: "API Gateway", icon: <Network className="w-3.5 h-3.5 text-[#4FD1C5]" /> },
-            { name: "Apache Kafka", icon: <MessageSquare className="w-3.5 h-3.5 text-zinc-200" /> },
-            { name: "RabbitMQ", icon: <MessageSquare className="w-3.5 h-3.5 text-[#FF6600]" /> },
-            { name: "OAuth 2.0", icon: <KeyRound className="w-3.5 h-3.5 text-[#F59E0B]" /> },
-            { name: "JWT & RBAC", icon: <Shield className="w-3.5 h-3.5 text-[#10B981]" /> },
-            { name: "Rate Limiting", icon: <Shield className="w-3.5 h-3.5 text-[#38BDF8]" /> },
+            { name: "API Gateway", icon: <Network className="w-3.5 h-3.5 text-teal-600 dark:text-[#4FD1C5]" /> },
+            { name: "Apache Kafka", icon: <MessageSquare className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200" /> },
+            { name: "RabbitMQ", icon: <MessageSquare className="w-3.5 h-3.5 text-[#ea580c] dark:text-[#FF6600]" /> },
+            { name: "OAuth 2.0", icon: <KeyRound className="w-3.5 h-3.5 text-[#d97706] dark:text-[#F59E0B]" /> },
+            { name: "JWT & RBAC", icon: <Shield className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" /> },
+            { name: "Rate Limiting", icon: <Shield className="w-3.5 h-3.5 text-[#0284c7] dark:text-[#38BDF8]" /> },
           ],
         },
       ],
@@ -145,7 +145,7 @@ export default function TechStack() {
     {
       title: "Databases & Caching",
       subtitle: "Schema modeling, ORMs, indexing, and in-memory state",
-      headerIcon: <Database className="w-4 h-4 text-[#47A248]" />,
+      headerIcon: <Database className="w-4 h-4 text-[#16a34a] dark:text-[#47A248]" />,
       colSpanClass: "lg:col-span-2",
       groups: [
         {
@@ -153,7 +153,7 @@ export default function TechStack() {
             {
               name: "MongoDB",
               icon: (
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#47A248]">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current text-[#16a34a] dark:text-[#47A248]">
                   <path d="M12 0C7.2 0 6 3.6 6 8.4c0 3.6 2.4 7.2 6 9.6v6c0 .6.4 1 1 1s1-.4 1-1v-6c3.6-2.4 6-6 6-9.6C20 3.6 18.8 0 12 0zm1.8 14.4c-.6.6-1.2 1.2-1.8 1.8V3.6c2.4 2.4 3 6.6 1.8 10.8z" />
                 </svg>
               ),
@@ -176,9 +176,9 @@ export default function TechStack() {
                 </svg>
               ),
             },
-            { name: "Mongoose", icon: <Database className="w-3.5 h-3.5 text-[#F87171]" /> },
-            { name: "Sequelize", icon: <Database className="w-3.5 h-3.5 text-[#3B82F6]" /> },
-            { name: "DB Indexing", icon: <Layers className="w-3.5 h-3.5 text-[#10B981]" /> },
+            { name: "Mongoose", icon: <Database className="w-3.5 h-3.5 text-[#dc2626] dark:text-[#F87171]" /> },
+            { name: "Sequelize", icon: <Database className="w-3.5 h-3.5 text-[#2563eb] dark:text-[#3B82F6]" /> },
+            { name: "DB Indexing", icon: <Layers className="w-3.5 h-3.5 text-[#059669] dark:text-[#10B981]" /> },
           ],
         },
       ],
@@ -186,7 +186,7 @@ export default function TechStack() {
     {
       title: "Cloud (AWS) & DevOps",
       subtitle: "AWS cloud services, containerization, and deployment tooling",
-      headerIcon: <Cloud className="w-4 h-4 text-[#FF9900]" />,
+      headerIcon: <Cloud className="w-4 h-4 text-[#d97706] dark:text-[#FF9900]" />,
       colSpanClass: "lg:col-span-3",
       groups: [
         {
@@ -232,11 +232,11 @@ export default function TechStack() {
                 </svg>
               ),
             },
-            { name: "PM2", icon: <Server className="w-3.5 h-3.5 text-zinc-300" /> },
-            { name: "GitHub Actions", icon: <GitBranch className="w-3.5 h-3.5 text-[#38BDF8]" /> },
+            { name: "PM2", icon: <Server className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" /> },
+            { name: "GitHub Actions", icon: <GitBranch className="w-3.5 h-3.5 text-[#0284c7] dark:text-[#38BDF8]" /> },
             { name: "CI / CD", icon: <RefreshCw className="w-3.5 h-3.5 text-brand-accent" /> },
             { name: "Git & GitHub", icon: <GitBranch className="w-3.5 h-3.5 text-[#F05032]" /> },
-            { name: "Linux", icon: <Terminal className="w-3.5 h-3.5 text-[#FCC624]" /> },
+            { name: "Linux", icon: <Terminal className="w-3.5 h-3.5 text-[#d97706] dark:text-[#FCC624]" /> },
           ],
         },
       ],
@@ -244,7 +244,7 @@ export default function TechStack() {
     {
       title: "System Design",
       subtitle: "Core distributed architecture, scalability, and reliability concepts",
-      headerIcon: <Cpu className="w-4 h-4 text-[#4FD1C5]" />,
+      headerIcon: <Cpu className="w-4 h-4 text-teal-600 dark:text-[#4FD1C5]" />,
       colSpanClass: "lg:col-span-3",
       groups: [
         {
@@ -292,13 +292,13 @@ export default function TechStack() {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="mb-10 sm:mb-14 text-left">
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-brand-text-primary mb-3 sm:mb-4 tracking-tight">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-zinc-950 dark:text-brand-text-primary mb-3 sm:mb-4 tracking-tight">
             Technical Skills
           </h2>
           <div className="w-12 h-1 bg-brand-accent rounded" />
         </div>
 
-        {/* Clean 6-Column Bento Grid: Top 3 (2-col each) + Bottom 2 (3-col each) */}
+        {/* Clean 6-Column Bento Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -310,18 +310,18 @@ export default function TechStack() {
             <motion.div
               key={category.title}
               variants={cardVariants}
-              className={`${category.colSpanClass} rounded-2xl bg-[#09090c] border border-white/[0.08] hover:border-white/[0.16] p-5 sm:p-7 transition-colors duration-250 text-left flex flex-col`}
+              className={`${category.colSpanClass} rounded-2xl bg-white dark:bg-[#09090c] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/[0.16] p-5 sm:p-7 transition-colors duration-250 text-left flex flex-col shadow-sm dark:shadow-none`}
             >
               <div className="flex items-center gap-2.5 mb-1.5">
-                <span className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.07] flex items-center justify-center shrink-0">
+                <span className="p-2 rounded-lg bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200/80 dark:border-white/[0.07] flex items-center justify-center shrink-0">
                   {category.headerIcon}
                 </span>
-                <h3 className="font-display font-semibold text-base sm:text-lg text-white tracking-tight">
+                <h3 className="font-display font-semibold text-base sm:text-lg text-zinc-950 dark:text-white tracking-tight">
                   {category.title}
                 </h3>
               </div>
 
-              <p className="font-sans text-xs sm:text-sm text-zinc-400 font-light mb-5">
+              <p className="font-sans text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light mb-5">
                 {category.subtitle}
               </p>
 
@@ -337,7 +337,7 @@ export default function TechStack() {
                       {group.items.map((item) => (
                         <div
                           key={item.name}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:text-white hover:border-white/[0.18] transition-colors duration-200"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-white/[0.02] text-zinc-800 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.18] transition-colors duration-200"
                         >
                           {item.icon && (
                             <span className="w-3.5 h-3.5 flex items-center justify-center shrink-0">

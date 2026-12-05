@@ -49,14 +49,14 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
             <motion.h1
               variants={itemVariants}
-              className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight uppercase leading-[0.95] mb-4 sm:mb-5 select-none"
+              className="font-display font-black text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-zinc-950 dark:text-white tracking-tight uppercase leading-[0.95] mb-4 sm:mb-5 select-none"
             >
               {PORTFOLIO_CONFIG.fullName}
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="font-mono text-xs sm:text-sm md:text-base text-zinc-300 tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold select-none max-w-xl leading-relaxed"
+              className="font-mono text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-300 tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold select-none max-w-xl leading-relaxed"
             >
               {PORTFOLIO_CONFIG.role}
             </motion.p>
@@ -83,41 +83,41 @@ export default function Hero() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-white/15 bg-black/60 hover:bg-[#0f1420] hover:border-white/30 text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
+                className="group w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl border border-zinc-300 dark:border-white/15 bg-white/80 dark:bg-black/60 hover:bg-zinc-100 dark:hover:bg-[#0f1420] hover:border-zinc-400 dark:hover:border-white/30 text-zinc-900 dark:text-white font-mono text-xs md:text-sm font-semibold tracking-wider uppercase transition-all duration-200 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer backdrop-blur-md"
               >
                 <span>Download CV</span>
-                <span className="text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                <span className="text-teal-700 dark:text-[#4FD1C5] text-[11px] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
               </a>
             </motion.div>
 
             {/* Recruiter Quick Social Links */}
             <motion.div
               variants={itemVariants}
-              className="mt-7 flex items-center justify-center lg:justify-start gap-5 text-zinc-400 font-mono text-xs"
+              className="mt-7 flex items-center justify-center lg:justify-start gap-5 text-zinc-500 dark:text-zinc-400 font-mono text-xs"
             >
               <a
                 href={PORTFOLIO_CONFIG.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white transition-colors"
               >
                 <Github size={14} />
                 <span>GitHub</span>
               </a>
-              <span className="text-zinc-700">&bull;</span>
+              <span className="text-zinc-300 dark:text-zinc-700">&bull;</span>
               <a
                 href={PORTFOLIO_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white transition-colors"
               >
                 <Linkedin size={14} />
                 <span>LinkedIn</span>
               </a>
-              <span className="text-zinc-700">&bull;</span>
+              <span className="text-zinc-300 dark:text-zinc-700">&bull;</span>
               <a
                 href={`mailto:${PORTFOLIO_CONFIG.email}`}
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white transition-colors"
               >
                 <Mail size={14} />
                 <span>Email</span>
@@ -130,7 +130,7 @@ export default function Hero() {
             variants={itemVariants}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-[250px] sm:w-[300px] lg:w-[350px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0c0e14] shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+            <div className="relative w-[250px] sm:w-[300px] lg:w-[350px] aspect-[4/5] rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.1] bg-zinc-100 dark:bg-[#0c0e14] shadow-xl dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               <Image
                 src="/yukesh-portrait.jpg"
                 alt={PORTFOLIO_CONFIG.fullName}
@@ -139,7 +139,7 @@ export default function Hero() {
                 sizes="(max-width: 640px) 250px, (max-width: 1024px) 300px, 350px"
                 className="object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#06070a]/45 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 dark:from-[#06070a]/45 via-transparent to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </motion.div>

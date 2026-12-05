@@ -119,13 +119,13 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/85 border-b border-white/[0.06] backdrop-blur-md">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-black/85 border-b border-zinc-200 dark:border-white/[0.06] backdrop-blur-md transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 h-16 flex justify-between items-center">
           {/* Brand Wordmark */}
           <Link
             href="/#home"
             onClick={(e) => handleNavClick(e, "/#home", "home")}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-white flex items-center select-none"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white flex items-center select-none"
           >
             {PORTFOLIO_CONFIG.name}
             <span className="text-brand-accent">.</span>
@@ -141,7 +141,9 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href, link.id)}
                   className={`relative py-1 font-sans text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                    isActive ? "text-white" : "text-zinc-400 hover:text-white"
+                    isActive
+                      ? "text-zinc-950 dark:text-white"
+                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                   }`}
                 >
                   {link.name}
@@ -158,7 +160,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg border border-white/10 bg-[#0c0c11] text-zinc-200 hover:text-white hover:border-white/25 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+              className="p-2 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#0c0c11] text-zinc-800 dark:text-zinc-200 hover:border-zinc-300 dark:hover:border-white/25 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -175,7 +177,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 top-16 z-40 bg-black/95 backdrop-blur-xl border-b border-white/10 flex flex-col justify-between p-6 md:hidden overflow-y-auto"
+            className="fixed inset-0 top-16 z-40 bg-white/95 dark:bg-black/95 backdrop-blur-xl border-b border-zinc-200 dark:border-white/10 flex flex-col justify-between p-6 md:hidden overflow-y-auto"
           >
             <div className="flex flex-col gap-2 pt-2">
               {navLinks.map((link) => {
@@ -187,21 +189,21 @@ export default function Navbar() {
                     onClick={(e) => handleNavClick(e, link.href, link.id)}
                     className={`flex items-center justify-between p-3.5 rounded-xl border transition-colors ${
                       isActive
-                        ? "bg-white/[0.06] border-white/[0.18] text-white"
-                        : "bg-white/[0.02] border-white/[0.06] text-zinc-300 hover:bg-white/[0.04] hover:text-white"
+                        ? "bg-zinc-100 border-zinc-300 text-zinc-950 dark:bg-white/[0.06] dark:border-white/[0.18] dark:text-white"
+                        : "bg-zinc-50/70 border-zinc-200/80 text-zinc-600 hover:bg-zinc-100 dark:bg-white/[0.02] dark:border-white/[0.06] dark:text-zinc-300 dark:hover:bg-white/[0.04] dark:hover:text-white"
                     }`}
                   >
                     <span className="font-sans text-sm font-medium">{link.name}</span>
                     <ArrowUpRight
                       size={16}
-                      className={isActive ? "text-brand-accent" : "text-zinc-600"}
+                      className={isActive ? "text-brand-accent" : "text-zinc-400 dark:text-zinc-600"}
                     />
                   </a>
                 );
               })}
             </div>
 
-            <div className="pt-6 border-t border-white/[0.08] text-center">
+            <div className="pt-6 border-t border-zinc-200 dark:border-white/[0.08] text-center">
               <span className="font-mono text-xs text-zinc-500">
                 {PORTFOLIO_CONFIG.email}
               </span>
